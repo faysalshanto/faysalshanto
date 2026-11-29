@@ -35,7 +35,6 @@ export default function ExperienceSection() {
                 key={tab}
                 type="button"
                 onClick={() => setFilter(tab)}
-                data-cursor="OPEN"
                 className={`font-mono text-[11px] tracking-[0.18em] uppercase px-4 py-2 border transition-colors cursor-pointer ${
                   filter === tab
                     ? 'border-[#38bdf8] bg-[#38bdf8]/10 text-[#38bdf8]'

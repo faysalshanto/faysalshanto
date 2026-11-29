@@ -40,7 +40,6 @@ export default function ProjectsSection() {
               type="button"
               onClick={() => scrollRail('prev')}
               aria-label="Previous project"
-              data-cursor="DRAG"
               className="p-2.5 border hairline hover:border-[#38bdf8] text-[#f5f7fa] hover:text-[#38bdf8] transition-colors cursor-pointer"
             >
               <ArrowLeft size={16} />
@@ -49,7 +48,6 @@ export default function ProjectsSection() {
               type="button"
               onClick={() => scrollRail('next')}
               aria-label="Next project"
-              data-cursor="DRAG"
               className="p-2.5 border hairline hover:border-[#38bdf8] text-[#f5f7fa] hover:text-[#38bdf8] transition-colors cursor-pointer"
             >
               <ArrowRight size={16} />

@@ -46,7 +46,6 @@ export default function ContactSection() {
               </Link>
               <Link
                 href="/blog"
-                data-cursor="OPEN"
                 className="inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs tracking-[0.16em] text-[#94a3b8] hover:text-[#f5f7fa] transition-colors uppercase"
               >
                 ALL POSTS →
@@ -94,7 +93,6 @@ export default function ContactSection() {
                 </span>
                 <a
                   href={`mailto:${SITE_IDENTITY.email}`}
-                  data-cursor="OPEN"
                   className="editorial-link font-mono text-sm sm:text-base text-[#38bdf8] mt-1"
                 >
                   {SITE_IDENTITY.email}
@@ -113,7 +111,6 @@ export default function ContactSection() {
                     href={soc.href}
                     target="_blank"
                     rel="noreferrer"
-                    data-cursor="OPEN"
                     className="editorial-link font-mono text-xs tracking-[0.16em] text-[#f5f7fa] hover:text-[#38bdf8] uppercase"
                   >
                     {soc.label} <ArrowUpRight size={13} />

@@ -209,10 +209,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Social Media & Marketing Intern',
     org: 'Elevetr AI',
     period: 'Jun 2026 – Dec 2026',
-    status: 'CURRENT',
+    status: 'PAST',
     focus: ['Digital Marketing', 'Content Strategy', 'Community Growth', 'Brand Communication'],
     summary:
-      'Contributing to digital marketing campaigns, content strategy, community growth, and brand communication.',
+      'Contributed to digital marketing campaigns, content strategy, community growth, and brand communication.',
   },
   {
     id: 'global-pathway-hub',

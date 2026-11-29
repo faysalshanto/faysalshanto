@@ -94,7 +94,6 @@ export default function VenturesSection() {
                     {venture.images.map((img) => (
                       <figure
                         key={img.src}
-                        data-cursor="VIEW"
                         className="group overflow-hidden border hairline bg-[#0b1120]"
                       >
                         <div className="aspect-[4/5] overflow-hidden bg-[#05070b] p-2 flex items-center justify-center">

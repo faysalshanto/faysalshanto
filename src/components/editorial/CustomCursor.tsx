@@ -34,8 +34,6 @@ export default function CustomCursor() {
       if (cursorTarget) {
         const nextMode = (cursorTarget.getAttribute('data-cursor') || 'DEFAULT').toUpperCase() as CursorMode;
         setMode(nextMode);
-      } else if (target?.closest('a, button, [role="button"]')) {
-        setMode('OPEN');
       } else {
         setMode('DEFAULT');
       }
@@ -80,8 +78,8 @@ export default function CustomCursor() {
       <div
         className={`flex items-center justify-center rounded-full border transition-all duration-200 ease-out ${
           isLabeled
-            ? 'h-9 px-3.5 bg-[#38bdf8] text-[#05070b] border-[#38bdf8] shadow-[0_0_24px_rgba(34,211,238,0.25)]'
-            : 'h-4 w-4 bg-transparent border-white/60'
+            ? 'h-8 px-3 bg-[#2563eb] text-[#f5f7fa] border-[#38bdf8]/60 shadow-[0_6px_20px_rgba(37,99,235,0.35)]'
+            : 'h-4 w-4 bg-transparent border-white/55'
         }`}
       >
         {isLabeled ? (

@@ -214,7 +214,7 @@ export default function HeroSection() {
                 : 'opacity-0 translate-y-8 [clip-path:inset(0_0_24%_0)]'
             }`}
           >
-            FAYSAL
+            FAYSAL.
           </h1>
 
           <p
@@ -244,7 +244,6 @@ export default function HeroSection() {
             className="pointer-events-none absolute -inset-8 rounded-full bg-[#2563eb]/[0.18] blur-[88px]"
           />
           <div
-            data-cursor="VIEW"
             className="hero-camera-subject relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] aspect-[717/920] overflow-hidden group"
           >
             <img
@@ -275,7 +274,6 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-7xl w-full mx-auto flex items-center justify-between border-t hairline pt-4">
         <a
           href="#manifesto"
-          data-cursor="EXPLORE"
           className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.2em] text-[#94a3b8] hover:text-[#38bdf8] transition-colors uppercase"
         >
           <ArrowDown size={14} className="animate-bounce" />

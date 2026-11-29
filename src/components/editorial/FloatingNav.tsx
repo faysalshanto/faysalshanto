@@ -67,7 +67,6 @@ export default function FloatingNav() {
           {/* Identity */}
           <Link
             href="#intro"
-            data-cursor="OPEN"
             className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] rounded-sm"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8] transition-transform duration-300 group-hover:scale-150" />
@@ -82,7 +81,6 @@ export default function FloatingNav() {
               <a
                 key={item.href}
                 href={item.href}
-                data-cursor="OPEN"
                 className="editorial-link font-mono text-[11px] tracking-[0.16em] text-[#94a3b8] hover:text-[#f5f7fa] transition-colors uppercase"
               >
                 {item.label}
@@ -98,7 +96,6 @@ export default function FloatingNav() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              data-cursor="OPEN"
               aria-label="Open navigation index"
               className="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] hover:bg-white/[0.08] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.18em] text-[#f5f7fa] transition-colors uppercase cursor-pointer"
             >

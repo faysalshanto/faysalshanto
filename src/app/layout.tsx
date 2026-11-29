@@ -1,8 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: "#05070b",
+  colorScheme: "dark",
+};
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -27,9 +32,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://faysalshanto.vercel.app"),
-  title: "Faysal Ibne Safir Shanto — Personal Portfolio",
+  title: "Faysal Ibne Safir Shanto — Finance, Business, Marketing & Digital Ventures",
   description:
-    "Finance Enthusiast, Digital Marketer, Entrepreneur & Student Leader. Personal portfolio of Faysal Ibne Safir Shanto — BBA Finance student at BUBT, CMO at Zyvora Creative, and Founder of Study Abroad With Scholarship & Maglyn.",
+    "Personal portfolio of Faysal Ibne Safir Shanto — BBA Finance student at Bangladesh University of Business and Technology (BUBT), CMO at Zyvora Creative, Founder of Study Abroad With Scholarship (SAWS) & Maglyn, and Student Leader.",
   keywords: [
     "Faysal Ibne Safir Shanto",
     "Faysal Shanto",
@@ -138,6 +143,31 @@ const personSchema = {
   ],
 };
 
+const structuredData = [
+  personSchema,
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Faysal Ibne Safir Shanto",
+    url: "https://faysalshanto.vercel.app",
+    description:
+      "Personal portfolio of Faysal Ibne Safir Shanto — Finance, Business, Marketing & Digital Ventures.",
+    author: {
+      "@type": "Person",
+      name: "Faysal Ibne Safir Shanto",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: "Faysal Ibne Safir Shanto",
+      url: "https://faysalshanto.vercel.app",
+    },
+  },
+];
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -152,7 +182,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personSchema),
+            __html: JSON.stringify(structuredData),
           }}
         />
       </head>

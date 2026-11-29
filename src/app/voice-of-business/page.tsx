@@ -48,6 +48,27 @@ export const metadata: Metadata = {
   },
 };
 
+const creativeWorkSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: 'Voice of Business — Complete Visual Identity & Campaign Design',
+  url: 'https://faysalshanto.vercel.app/voice-of-business',
+  creator: {
+    '@type': 'Person',
+    name: 'Faysal Ibne Safir Shanto',
+    url: 'https://faysalshanto.vercel.app',
+  },
+  about: 'BUBT Business Club Voice of Business End-to-End Visual Identity System (27 Production Assets)',
+};
+
 export default function VoiceOfBusinessPage() {
-  return <VoiceOfBusinessClient />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkSchema) }}
+      />
+      <VoiceOfBusinessClient />
+    </>
+  );
 }

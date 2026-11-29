@@ -37,7 +37,6 @@ export default function SkillsSection() {
                   type="button"
                   onClick={() => setActiveCat(cat.id)}
                   onMouseEnter={() => setActiveCat(cat.id)}
-                  data-cursor="EXPLORE"
                   className={`w-full text-left py-4 px-3 flex items-center justify-between transition-colors cursor-pointer ${
                     isSelected ? 'bg-white/[0.03]' : 'hover:bg-white/[0.015]'
                   }`}

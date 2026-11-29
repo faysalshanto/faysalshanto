@@ -1,45 +1,42 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import Link from 'next/link';
-import SceneCanvas from '@/components/SceneCanvas';
-import {
-  showcaseItems,
-  FilterCategory,
-} from './data';
 import {
   ArrowLeft,
-  ArrowRight,
-  Sparkles,
-  Maximize2,
-  X,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
-  Eye,
-  Mail,
+  X,
 } from 'lucide-react';
+import { showcaseItems, FilterCategory } from './data';
+import CustomCursor from '@/components/editorial/CustomCursor';
+import BackToTop from '@/components/editorial/BackToTop';
+import { SITE_IDENTITY } from '@/data/portfolio';
 
-const FILTER_OPTIONS: { label: FilterCategory; countKey: FilterCategory }[] = [
-  { label: 'All', countKey: 'All' },
-  { label: 'Print & Venue', countKey: 'Print & Venue' },
-  { label: 'Social & Campaigns', countKey: 'Social & Campaigns' },
-  { label: 'Awards & Speakers', countKey: 'Awards & Speakers' },
+const FILTER_OPTIONS: FilterCategory[] = [
+  'All',
+  'Print & Venue',
+  'Social & Campaigns',
+  'Awards & Speakers',
+];
+
+const SELECTED_HIGHLIGHT_IDS = [
+  'vob-brand-logo',
+  'grand-finale-stage',
+  'champion-award-card',
 ];
 
 export default function VoiceOfBusinessClient() {
   const [selectedFilter, setSelectedFilter] = useState<FilterCategory>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
-  // Filtered items
   const filteredItems = useMemo(() => {
-    if (selectedFilter === 'All') {
-      return showcaseItems;
-    }
+    if (selectedFilter === 'All') return showcaseItems;
     return showcaseItems.filter((item) => item.filterGroup === selectedFilter);
   }, [selectedFilter]);
 
-  // Counts per filter category
   const filterCounts = useMemo(() => {
     return {
       All: showcaseItems.length,
@@ -49,14 +46,14 @@ export default function VoiceOfBusinessClient() {
     };
   }, []);
 
-  // Lightbox navigation
-  const openLightbox = (index: number) => {
-    setLightboxIndex(index);
-  };
-
-  const closeLightbox = useCallback(() => {
-    setLightboxIndex(null);
+  const highlights = useMemo(() => {
+    const matched = showcaseItems.filter((item) =>
+      SELECTED_HIGHLIGHT_IDS.some((id) => item.id.includes(id))
+    );
+    return matched.length >= 3 ? matched.slice(0, 3) : showcaseItems.slice(0, 3);
   }, []);
+
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
   const handlePrev = useCallback(() => {
     if (lightboxIndex === null || filteredItems.length <= 1) return;
@@ -68,480 +65,409 @@ export default function VoiceOfBusinessClient() {
     setLightboxIndex((prev) => (prev! + 1) % filteredItems.length);
   }, [lightboxIndex, filteredItems.length]);
 
-  // Keyboard navigation for Lightbox
   useEffect(() => {
     if (lightboxIndex === null) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeLightbox();
-      } else if (e.key === 'ArrowLeft') {
-        handlePrev();
-      } else if (e.key === 'ArrowRight') {
-        handleNext();
-      }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') handlePrev();
+      else if (e.key === 'ArrowRight') handleNext();
     };
-
-    window.addEventListener('keydown', handleKeyDown);
-    const originalOverflow = document.body.style.overflow;
+    window.addEventListener('keydown', onKeyDown);
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
     };
   }, [lightboxIndex, closeLightbox, handlePrev, handleNext]);
 
-  const currentLightboxItem = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
-
-  // Helper for category badge styling
-  const getBadgeStyle = (category: string) => {
-    switch (category) {
-      case 'Core Visual':
-        return 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30';
-      case 'Print Asset':
-        return 'text-purple-400 bg-purple-500/10 border-purple-500/30';
-      case 'Promotional':
-        return 'text-blue-400 bg-blue-500/10 border-blue-500/30';
-      case 'Campaign':
-      case 'Social Campaign':
-      case 'Social Creative':
-        return 'text-amber-400 bg-amber-500/10 border-amber-500/30';
-      case 'Awards':
-        return 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30';
-      case 'Credentials':
-        return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
-      case 'Speaker Showcase':
-        return 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30';
-      case 'Competition':
-        return 'text-rose-400 bg-rose-500/10 border-rose-500/30';
-      case 'Theme Asset':
-        return 'text-teal-400 bg-teal-500/10 border-teal-500/30';
-      default:
-        return 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30';
-    }
-  };
+  const currentItem = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-slate-100 font-sans selection:bg-cyan-500 selection:text-black relative overflow-x-hidden">
-      {/* Signature 3D Particle & Shaders Canvas */}
-      <SceneCanvas />
+    <div className="min-h-screen bg-[#05070b] text-[#f5f7fa] relative overflow-x-hidden">
+      <div className="film-grain" aria-hidden="true" />
+      <CustomCursor />
 
-      {/* Ambient Radial Glowing Orbs */}
-      <div className="absolute top-20 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none"></div>
-      <div className="absolute top-96 right-10 w-[450px] h-[450px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none"></div>
-      <div className="absolute bottom-40 left-10 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none"></div>
-
-      {/* Top Header Bar */}
-      <header className="fixed top-0 left-0 w-full z-40 bg-[#07090e]/90 backdrop-blur-xl border-b border-slate-800/80 shadow-2xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Back to Portfolio Link */}
+      {/* Minimal Case Study Header */}
+      <header className="fixed top-0 left-0 right-0 z-40 pt-4 px-4 sm:px-8">
+        <nav
+          aria-label="Case study navigation"
+          className="max-w-7xl mx-auto flex items-center justify-between border hairline bg-[#05070b]/85 backdrop-blur-xl rounded-full px-4 sm:px-6 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
+        >
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-cyan-400 transition-colors group cursor-pointer"
+            className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#94a3b8] hover:text-[#38bdf8] transition-colors uppercase"
           >
-            <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 group-hover:border-cyan-500/50 group-hover:bg-cyan-500/10 transition-all">
-              <ArrowLeft size={16} className="text-cyan-400 group-hover:-translate-x-0.5 transition-transform" />
-            </span>
-            <span className="tracking-wide">Back to Portfolio</span>
+            <ArrowLeft size={14} />
+            <span>BACK TO PORTFOLIO</span>
           </Link>
 
-          {/* Center Brand / Event Tag */}
-          <div className="hidden md:flex items-center gap-2 text-xs font-mono text-slate-400">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]"></span>
-            <span>BUBT Business Club</span>
-            <span className="text-slate-600">•</span>
-            <span className="text-slate-200 font-semibold">Voice of Business Showcase</span>
-          </div>
+          <span className="hidden md:inline-block font-mono text-[11px] tracking-[0.16em] text-[#94a3b8] uppercase">
+            CASE STUDY // BUBT BUSINESS CLUB
+          </span>
 
-          {/* Right Action Button */}
-          <div className="flex items-center gap-3">
-            <a
-              href="/#contact"
-              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_0_15px_rgba(6,182,212,0.3)] hover:shadow-[0_0_22px_rgba(6,182,212,0.5)]"
-            >
-              Get in Touch
-            </a>
-          </div>
-        </div>
+          <Link
+            href="/#contact"
+            className="font-mono text-[11px] tracking-[0.14em] text-[#f5f7fa] hover:text-[#38bdf8] transition-colors uppercase"
+          >
+            CONTACT ↗
+          </Link>
+        </nav>
       </header>
 
-      {/* Main Container */}
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 space-y-16">
-        
-        {/* Hero Section */}
-        <section className="space-y-8 pt-4">
-          <div className="max-w-4xl space-y-6">
-            
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono uppercase tracking-wider">
-              <Sparkles size={14} className="text-cyan-400 animate-pulse" />
-              <span>BUBT Business Club • Media & Publication</span>
-            </div>
+      <main className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-12 pt-28 pb-20 space-y-24">
+        {/* 01 — HERO */}
+        <section className="space-y-8 border-b hairline pb-14">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
+            <span className="type-label text-[#38bdf8] uppercase">01 — HERO // CASE STUDY</span>
+            <span className="type-label text-[#94a3b8] uppercase">
+              BUBT BUSINESS CLUB • 27 PRODUCTION ASSETS
+            </span>
+          </div>
 
-            {/* Title */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
-              Voice of Business —{' '}
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
-                Complete Visual Identity
-              </span>{' '}
-              & Campaign Design
-            </h1>
+          <h1 className="type-statement uppercase text-[#f5f7fa] max-w-4xl">
+            VOICE OF BUSINESS —{' '}
+            <span className="text-[#38bdf8]">COMPLETE VISUAL IDENTITY</span> &amp; CAMPAIGN DESIGN
+          </h1>
 
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg md:text-xl text-slate-300 font-light leading-relaxed">
-              Spearheaded by <strong className="text-white font-semibold">Faysal Ibne Safir Shanto</strong> as{' '}
-              <span className="text-cyan-400 font-medium">Media & Publication Secretary</span>, serving as the{' '}
-              <span className="text-cyan-400 font-medium">Lead Visual Strategist & Brand Identity Designer</span>. Directed
-              the complete end-to-end visual identity, stage branding, digital promotional campaigns, participant
-              recruitment creatives, and high-format print collaterals for BUBT Business Club’s signature intra-university
-              public speaking and communication competition.
+          <p className="type-body text-[#94a3b8] max-w-3xl">
+            Spearheaded by <span className="text-[#f5f7fa]">Faysal Ibne Safir Shanto</span> as{' '}
+            <span className="text-[#38bdf8]">Media &amp; Publication Secretary</span>, serving as{' '}
+            <span className="text-[#38bdf8]">Lead Visual Strategist &amp; Brand Identity Designer</span>.
+            Directed the complete end-to-end visual identity, stage branding, digital promotional
+            campaigns, and high-format print collaterals for BUBT Business Club’s signature
+            intra-university public speaking and corporate communication competition.
+          </p>
+        </section>
+
+        {/* 02 — PROJECT OVERVIEW & 03 — ROLE & RESPONSIBILITY */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b hairline pb-16">
+          <div className="lg:col-span-6 border hairline bg-[#0b1120] p-6 sm:p-8 space-y-4">
+            <span className="type-label text-[#38bdf8] uppercase block">
+              02 — PROJECT OVERVIEW
+            </span>
+            <h2 className="type-card uppercase text-[#f5f7fa]">
+              Voice of Business (VOB) — BUBT Business Club
+            </h2>
+            <p className="type-body text-[#94a3b8]">
+              Voice of Business (VOB) is BUBT Business Club’s flagship campus platform dedicated to
+              public speaking, anchoring, and corporate communication—transforming classroom
+              intellect into real-world professional confidence and career readiness aligned with
+              global SDGs.
             </p>
           </div>
 
-          {/* Executive Overview & Role Context Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
-            
-            <div className="bg-[#0d1117]/70 backdrop-blur-md border border-white/10 hover:border-cyan-500/30 transition-all duration-300 p-6 sm:p-7 rounded-2xl space-y-5">
-              <div>
-                <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">Role & Leadership</span>
-                <h3 className="text-lg font-bold text-white mt-1">Media & Publication Secretary</h3>
-                <p className="text-sm text-cyan-400 font-medium">Lead Visual Strategist & Brand Identity Designer</p>
-              </div>
-
-              <div className="pt-3 border-t border-white/10">
-                <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">Event & Organization</span>
-                <h3 className="text-lg font-bold text-white mt-1">Voice of Business (VOB)</h3>
-                <p className="text-sm text-slate-300 font-medium">BUBT Business Club (BUBTBC) • Signature Public Speaking & Communication Competition</p>
-              </div>
-
-              <div className="pt-3 border-t border-white/10">
-                <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">Event Overview</span>
-                <p className="text-sm text-slate-300 leading-relaxed mt-1 font-light">
-                  Voice of Business (VOB) is BUBT Business Club’s flagship campus platform dedicated to public speaking, anchoring, and corporate communication—transforming classroom intellect into real-world professional confidence and career readiness aligned with global SDGs.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-[#0d1117]/70 backdrop-blur-md border border-white/10 hover:border-cyan-500/30 transition-all duration-300 p-6 sm:p-7 rounded-2xl flex flex-col justify-between space-y-5">
-              <div>
-                <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">Creative Scope</span>
-                <h3 className="text-lg font-bold text-white mt-1">End-to-End Visual Identity System</h3>
-                <p className="text-sm text-purple-400 font-medium">Stage Branding, Large-Format Prints, Social Media & Awards</p>
-              </div>
-
-              <div className="pt-3 border-t border-white/10">
-                <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">Deliverables & Impact</span>
-                <h3 className="text-lg font-bold text-white mt-1">27 Production Creatives</h3>
-                <p className="text-sm text-emerald-400 font-medium">Complete Design & Delivery Execution</p>
-              </div>
-
-              <div className="pt-3 border-t border-white/10">
-                <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">Platform Reach</span>
-                <h3 className="text-lg font-bold text-white mt-1">Campus-Wide Student Engagement</h3>
-                <p className="text-sm text-slate-300 font-light">University-wide participant engagement across workshops, rounds, and grand finale.</p>
-              </div>
-            </div>
-
+          <div className="lg:col-span-6 border hairline bg-[#0b1120] p-6 sm:p-8 space-y-4">
+            <span className="type-label text-[#38bdf8] uppercase block">
+              03 — ROLE &amp; RESPONSIBILITY
+            </span>
+            <h2 className="type-card uppercase text-[#f5f7fa]">
+              Media &amp; Publication Secretary
+            </h2>
+            <p className="font-mono text-xs text-[#38bdf8] uppercase">
+              Lead Visual Strategist &amp; Brand Identity Designer
+            </p>
+            <p className="type-body text-[#94a3b8]">
+              Owned the visual direction from initial teaser launch through registration urgency,
+              grooming sessions, Round 1 macroeconomic case briefs, panel discussions, and the
+              Grand Finale stage.
+            </p>
           </div>
         </section>
 
-        {/* Category Filter Section */}
-        <section className="space-y-6 pt-4 border-t border-slate-800/80">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            
-            <div className="space-y-1">
-              <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-                <span>Production Assets Gallery</span>
-              </h2>
-              <p className="text-xs text-slate-400 font-mono">
-                Click any asset below to view in full resolution lightbox
-              </p>
-            </div>
-
-            {/* Total count badge */}
-            <div className="self-start sm:self-center">
-              <span className="text-xs font-mono text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3.5 py-1.5 rounded-full">
-                Showing {filteredItems.length} of {showcaseItems.length} Designs
-              </span>
-            </div>
-
+        {/* 04 — CREATIVE SCOPE */}
+        <section className="space-y-8 border-b hairline pb-16">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
+            <span className="type-label text-[#38bdf8] uppercase">04 — CREATIVE SCOPE</span>
+            <span className="type-label text-[#94a3b8] uppercase">
+              END-TO-END VISUAL IDENTITY SYSTEM
+            </span>
           </div>
 
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {FILTER_OPTIONS.map((filter) => {
-              const isActive = selectedFilter === filter.label;
-              const count = filterCounts[filter.countKey];
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                title: 'Brandmark & Core Identity',
+                desc: 'Master emblem, typography hierarchy, and unified color language.',
+              },
+              {
+                title: 'Stage & Venue Prints',
+                desc: 'Grand Finale backdrops, panel banners, X-banners, and VIP invitations.',
+              },
+              {
+                title: 'Social & Urgency Campaigns',
+                desc: 'Launch posters, countdowns, SDG briefs, and registration milestones.',
+              },
+              {
+                title: 'Awards & Speaker Suite',
+                desc: 'Champion, Runner-Up, Chief Guest, Session Chair, and jury visuals.',
+              },
+            ].map((scope) => (
+              <div
+                key={scope.title}
+                className="border hairline bg-[#0b1120] p-5 space-y-2"
+              >
+                <h3 className="type-card uppercase text-[#f5f7fa]">{scope.title}</h3>
+                <p className="text-sm text-[#94a3b8] leading-relaxed">{scope.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-              return (
-                <button
-                  key={filter.label}
-                  onClick={() => setSelectedFilter(filter.label)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-extrabold shadow-[0_0_20px_rgba(6,182,212,0.35)] scale-105'
-                      : 'bg-[#0d1117]/80 text-slate-300 hover:text-white border border-white/10 hover:border-cyan-500/30 hover:bg-[#161b22]'
-                  }`}
-                >
-                  <span>{filter.label}</span>
-                  <span
-                    className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
-                      isActive
-                        ? 'bg-black/25 text-black font-black'
-                        : 'bg-black/40 text-slate-400 border border-white/10'
+        {/* 05 — PRODUCTION ASSETS (27 ASSETS, EQUAL CARDS, OBJECT-CONTAIN) */}
+        <section className="space-y-8 border-b hairline pb-16">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b hairline pb-4">
+            <div className="space-y-2">
+              <span className="type-label text-[#38bdf8] uppercase block">
+                05 — PRODUCTION ASSETS
+              </span>
+              <h2 className="type-section uppercase text-[#f5f7fa]">
+                27 PRODUCTION CREATIVES
+              </h2>
+            </div>
+
+            {/* Category Filters */}
+            <div className="flex flex-wrap gap-2">
+              {FILTER_OPTIONS.map((cat) => {
+                const active = selectedFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedFilter(cat)}
+                    className={`font-mono text-[11px] tracking-[0.12em] uppercase px-3.5 py-2 border transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[#38bdf8] bg-[#2563eb]/20 text-[#f5f7fa]'
+                        : 'hairline text-[#94a3b8] hover:text-[#f5f7fa]'
                     }`}
                   >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+                    {cat} ({filterCounts[cat]})
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </section>
 
-        {/* Responsive Grid of Design Assets */}
-        <section>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredItems.map((item, index) => {
-              const encodedFilename = encodeURIComponent(item.filename);
-              const imageSrc = `/voice-of-business/${encodedFilename}`;
-
-              return (
-                <article
-                  key={item.id}
-                  onClick={() => openLightbox(index)}
-                  className="bg-[#0d1117]/70 backdrop-blur-md border border-white/10 hover:border-cyan-500/30 rounded-3xl p-4 sm:p-5 flex flex-col justify-between group transition-all duration-300 hover:shadow-[0_0_25px_rgba(6,182,212,0.15)] cursor-pointer"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {filteredItems.map((item, idx) => (
+              <article
+                key={item.id}
+                className="group border hairline bg-[#0b1120] flex flex-col justify-between h-full overflow-hidden hover:border-[#38bdf8]/50 transition-colors"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  data-cursor="VIEW"
+                  aria-label={`View ${item.title}`}
+                  className="aspect-[4/3] w-full bg-[#05070b] p-3 border-b hairline flex items-center justify-center overflow-hidden cursor-pointer"
                 >
-                  {/* Card Header: Category & Expand Hint */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span
-                      className={`text-[10px] sm:text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${getBadgeStyle(
-                        item.category
-                      )}`}
-                    >
-                      {item.category}
-                    </span>
+                  <img
+                    src={`/voice-of-business/${encodeURIComponent(item.filename)}`}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                </button>
 
-                    <span className="text-slate-500 group-hover:text-cyan-400 transition-colors">
-                      <Maximize2 size={16} />
-                    </span>
-                  </div>
-
-                  {/* Image Viewport Container */}
-                  <div className="relative overflow-hidden rounded-2xl bg-black/60 border border-white/5 aspect-[4/3] flex items-center justify-center p-2 mb-4 group-hover:border-cyan-500/20 transition-colors">
-                    {/* Subtle glow background */}
-                    <div className="absolute inset-0 bg-radial from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                    <img
-                      src={imageSrc}
-                      alt={item.title}
-                      loading="lazy"
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out drop-shadow-md"
-                    />
-
-                    {/* Hover Overlay Hint */}
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500 text-black font-extrabold text-xs tracking-wider shadow-lg">
-                        <Eye size={13} /> View High-Res
+                <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.14em] uppercase">
+                      <span className="text-[#38bdf8] truncate">{item.category}</span>
+                      <span className="text-[#94a3b8] shrink-0">
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
-                  </div>
-
-                  {/* Card Footer: Metadata & Title */}
-                  <div className="space-y-2">
-                    <div className="text-[11px] font-mono text-cyan-400/90 tracking-wide uppercase">
-                      {item.format}
-                    </div>
-
-                    <h3 className="text-base font-bold text-white group-hover:text-cyan-400 transition-colors leading-snug">
+                    <h3 className="type-card uppercase text-[#f5f7fa] line-clamp-2 min-h-[2.3em]">
                       {item.title}
                     </h3>
-
-                    <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
+                    <p className="text-xs text-[#94a3b8] leading-relaxed line-clamp-3 min-h-[3.8em]">
                       {item.description}
                     </p>
-
-                    <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-slate-400 group-hover:text-cyan-300 transition-colors">
-                      <span>Click to expand</span>
-                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                    </div>
                   </div>
-                </article>
-              );
-            })}
+
+                  <p className="pt-2 border-t hairline font-mono text-[10px] tracking-[0.12em] text-[#94a3b8] uppercase truncate">
+                    {item.format}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* Bottom CTA Section */}
-        <section className="pt-8">
-          <div className="bg-[#0d1117]/80 backdrop-blur-md border border-white/10 hover:border-cyan-500/30 rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden space-y-6 shadow-2xl transition-all duration-300">
-            {/* Ambient Background Radial Glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gradient-to-r from-cyan-500/15 via-blue-600/15 to-indigo-600/15 rounded-full blur-[100px] pointer-events-none"></div>
+        {/* 06 — SELECTED HIGHLIGHTS */}
+        <section className="space-y-8 border-b hairline pb-16">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
+            <span className="type-label text-[#38bdf8] uppercase">06 — SELECTED HIGHLIGHTS</span>
+            <span className="type-label text-[#94a3b8] uppercase">CORE IDENTITY ANCHORS</span>
+          </div>
 
-            <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-              <span className="text-xs font-mono uppercase tracking-widest text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full inline-block">
-                Creative Portfolio & Leadership
-              </span>
-
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-                Want to explore more of my work?
-              </h2>
-
-              <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
-                From building my personalized magazine startup <strong className="text-white font-medium">Maglyn</strong> to leading digital marketing campaigns,
-                organizing university AI initiatives, and designing corporate visual identities — let’s connect and collaborate on impactful projects.
-              </p>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-              <Link
-                href="/"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(6,182,212,0.35)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] cursor-pointer"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {highlights.map((item) => (
+              <div
+                key={`hl-${item.id}`}
+                className="border hairline bg-[#0b1120] p-4 space-y-3"
               >
-                <span>Explore Full Portfolio</span>
-                <ArrowRight size={16} />
-              </Link>
-
-              <a
-                href="/#contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-slate-900/90 border border-slate-700 hover:border-cyan-400 text-slate-200 hover:text-white font-bold text-sm uppercase tracking-wider transition-all duration-300 hover:bg-slate-800/80 cursor-pointer"
-              >
-                <Mail size={16} className="text-cyan-400" />
-                <span>Get in Touch</span>
-              </a>
-            </div>
+                <div className="aspect-[16/10] bg-[#05070b] p-2 border hairline flex items-center justify-center">
+                  <img
+                    src={`/voice-of-business/${encodeURIComponent(item.filename)}`}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <h3 className="type-card uppercase text-[#f5f7fa]">{item.title}</h3>
+                <p className="text-xs text-[#94a3b8] leading-relaxed">{item.format}</p>
+              </div>
+            ))}
           </div>
         </section>
 
+        {/* 07 — OUTCOME / IMPACT */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-5 border-b hairline pb-16">
+          <div className="border hairline bg-[#0b1120] p-6 space-y-2">
+            <span className="type-label text-[#38bdf8] uppercase">07 — OUTCOME // DELIVERABLES</span>
+            <p className="type-statement text-[#f5f7fa]">27</p>
+            <p className="text-sm text-[#94a3b8]">
+              Production creatives delivered across print, stage, digital, and award formats.
+            </p>
+          </div>
+          <div className="border hairline bg-[#0b1120] p-6 space-y-2">
+            <span className="type-label text-[#38bdf8] uppercase">SYSTEM CONSISTENCY</span>
+            <p className="type-card uppercase text-[#f5f7fa]">Unified Brand Language</p>
+            <p className="text-sm text-[#94a3b8]">
+              Seamless visual continuity from announcement posters to Grand Finale stage screens.
+            </p>
+          </div>
+          <div className="border hairline bg-[#0b1120] p-6 space-y-2">
+            <span className="type-label text-[#38bdf8] uppercase">CAMPUS REACH</span>
+            <p className="type-card uppercase text-[#f5f7fa]">University-Wide Engagement</p>
+            <p className="text-sm text-[#94a3b8]">
+              Supported participant recruitment, grooming workshops, competitive rounds, and finale.
+            </p>
+          </div>
+        </section>
+
+        {/* 08 — FINAL CTA */}
+        <section className="border hairline bg-[#0b1120] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <span className="type-label text-[#38bdf8] uppercase block">08 — FINAL CTA</span>
+            <h2 className="type-section uppercase text-[#f5f7fa]">
+              EXPLORE MORE WORK OR START A CONVERSATION.
+            </h2>
+            <p className="type-body text-[#94a3b8]">
+              Return to the main portfolio to explore ventures, finance &amp; leadership roles, or
+              reach out directly.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              href="/#contact"
+              data-cursor="OPEN"
+              className="inline-flex items-center gap-2 bg-[#2563eb] hover:bg-[#38bdf8] hover:text-[#05070b] text-[#f5f7fa] font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors"
+            >
+              GET IN TOUCH <ArrowUpRight size={14} />
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 border hairline hover:border-[#38bdf8] text-[#f5f7fa] font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors"
+            >
+              MAIN PORTFOLIO
+            </Link>
+          </div>
+        </section>
       </main>
 
-      {/* Lightbox Modal */}
-      {lightboxIndex !== null && currentLightboxItem && (
+      {/* Minimal Footer */}
+      <footer className="border-t hairline py-10 px-5 sm:px-8 md:px-12">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.14em] text-[#94a3b8] uppercase">
+          <span>{SITE_IDENTITY.name}</span>
+          <span>© 2026 {SITE_IDENTITY.name}</span>
+        </div>
+      </footer>
+
+      <BackToTop />
+
+      {/* Full-Screen Uncropped Lightbox */}
+      {currentItem && lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-6 select-none animate-in fade-in duration-200"
+          role="dialog"
+          aria-modal="true"
+          aria-label={currentItem.title}
           onClick={closeLightbox}
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+            const diff = endX - touchStartX.current;
+            if (diff > 50) handlePrev();
+            else if (diff < -50) handleNext();
+            touchStartX.current = null;
+          }}
+          className="fixed inset-0 z-[90] bg-[#05070b]/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-8 select-none"
         >
-          {/* Top Bar with Counter, Category & Close */}
-          <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-20">
-            <div className="flex items-center gap-2 sm:gap-3">
-              <span className="text-xs font-mono text-slate-200 bg-slate-900/90 border border-slate-700 px-3 py-1.5 rounded-full">
-                {lightboxIndex + 1} / {filteredItems.length}
-              </span>
-
-              <span
-                className={`hidden sm:inline-block text-xs font-mono px-3 py-1 rounded-full border ${getBadgeStyle(
-                  currentLightboxItem.category
-                )}`}
-              >
-                {currentLightboxItem.category}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {/* Direct image link */}
-              <a
-                href={`/voice-of-business/${encodeURIComponent(currentLightboxItem.filename)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="p-2 sm:px-3 sm:py-1.5 bg-slate-900/90 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-white rounded-full text-xs font-mono inline-flex items-center gap-1.5 transition cursor-pointer"
-                title="Open original high-resolution file in new tab"
-              >
-                <ExternalLink size={15} className="text-cyan-400" />
-                <span className="hidden sm:inline">Open Raw</span>
-              </a>
-
-              {/* Close Button */}
-              <button
-                onClick={closeLightbox}
-                className="p-2 sm:p-2.5 bg-slate-900/90 border border-slate-700 hover:border-red-400 text-slate-300 hover:text-white rounded-full transition cursor-pointer"
-                aria-label="Close Lightbox"
-              >
-                <X size={18} />
-              </button>
-            </div>
+          {/* Top Bar */}
+          <div className="flex items-center justify-between gap-4">
+            <span className="font-mono text-xs tracking-[0.16em] text-[#38bdf8] uppercase">
+              {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
+              {String(filteredItems.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={closeLightbox}
+              aria-label="Close lightbox"
+              className="inline-flex items-center gap-2 border hairline px-3.5 py-1.5 font-mono text-xs tracking-[0.14em] text-[#f5f7fa] hover:border-[#38bdf8] transition-colors cursor-pointer"
+            >
+              CLOSE <X size={14} />
+            </button>
           </div>
 
-          {/* Main Image Viewer */}
+          {/* Centered Uncropped Image */}
           <div
-            className="relative max-w-6xl max-h-[82vh] w-full flex flex-col items-center justify-center"
             onClick={(e) => e.stopPropagation()}
+            className="relative flex-1 flex items-center justify-center my-4 min-h-0"
           >
-            <div className="relative max-h-[70vh] flex items-center justify-center overflow-hidden rounded-2xl bg-slate-950/60 border border-slate-800 shadow-2xl p-2">
-              <img
-                src={`/voice-of-business/${encodeURIComponent(currentLightboxItem.filename)}`}
-                alt={currentLightboxItem.title}
-                className="max-h-[66vh] w-auto max-w-full object-contain rounded-xl"
-              />
-            </div>
+            {filteredItems.length > 1 && (
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous asset"
+                className="hidden sm:flex absolute left-0 md:left-4 p-3 rounded-full border hairline bg-[#0b1120]/90 text-[#f5f7fa] hover:border-[#38bdf8] transition-colors cursor-pointer"
+              >
+                <ChevronLeft size={20} />
+              </button>
+            )}
 
-            {/* Caption & Title */}
-            <div className="mt-4 text-center space-y-1.5 max-w-2xl px-4">
-              <div className="flex items-center justify-center gap-2">
-                <span className="text-[11px] font-mono text-cyan-400 uppercase tracking-widest">
-                  {currentLightboxItem.format}
-                </span>
-              </div>
-              <h4 className="text-base sm:text-lg font-bold text-white">
-                {currentLightboxItem.title}
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-light">
-                {currentLightboxItem.description}
-              </p>
-            </div>
+            <img
+              src={`/voice-of-business/${encodeURIComponent(currentItem.filename)}`}
+              alt={currentItem.title}
+              className="max-h-[72vh] max-w-full w-auto object-contain border hairline bg-[#05070b]"
+            />
+
+            {filteredItems.length > 1 && (
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next asset"
+                className="hidden sm:flex absolute right-0 md:right-4 p-3 rounded-full border hairline bg-[#0b1120]/90 text-[#f5f7fa] hover:border-[#38bdf8] transition-colors cursor-pointer"
+              >
+                <ChevronRight size={20} />
+              </button>
+            )}
           </div>
 
-          {/* Navigation Arrows */}
-          {filteredItems.length > 1 && (
-            <>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handlePrev();
-                }}
-                className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 sm:p-4 bg-slate-900/90 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-white rounded-full transition-all shadow-xl hover:scale-110 cursor-pointer z-20"
-                aria-label="Previous Asset"
-              >
-                <ChevronLeft size={24} />
-              </button>
-
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleNext();
-                }}
-                className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 sm:p-4 bg-slate-900/90 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-white rounded-full transition-all shadow-xl hover:scale-110 cursor-pointer z-20"
-                aria-label="Next Asset"
-              >
-                <ChevronRight size={24} />
-              </button>
-            </>
-          )}
-
-          {/* Bottom Keyboard Shortcut Hint */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 hidden sm:flex items-center gap-3 text-[11px] font-mono text-slate-500">
-            <span>Use Left / Right Arrows to navigate</span>
-            <span>•</span>
-            <span>Esc to close</span>
+          {/* Caption */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-2xl mx-auto text-center space-y-1"
+          >
+            <h4 className="type-card uppercase text-[#f5f7fa]">{currentItem.title}</h4>
+            <p className="text-xs sm:text-sm text-[#94a3b8]">{currentItem.description}</p>
           </div>
         </div>
       )}
-
-      {/* Footer */}
-      <footer className="relative z-10 bg-[#03050a] border-t border-slate-800/80 py-8 text-center text-xs text-slate-500 font-mono space-y-2">
-        <p>© 2026 Faysal Ibne Safir Shanto. All Rights Reserved.</p>
-        <div className="flex justify-center items-center gap-4 text-xs text-slate-400">
-          <a href="https://www.linkedin.com/in/faysal-ibne-safir-shanto/" target="_blank" rel="noreferrer" className="hover:text-cyan-400 transition font-sans">LinkedIn</a>
-          <span>•</span>
-          <a href="https://medium.com/@faysalshanto/bangladeshs-next-economic-opportunity-is-hiding-in-its-problems-f365d31768db" target="_blank" rel="noreferrer" className="hover:text-emerald-400 transition font-sans">Medium</a>
-          <span>•</span>
-          <a href="https://github.com/faysalshanto" target="_blank" rel="noreferrer" className="hover:text-white transition font-sans">GitHub</a>
-          <span>•</span>
-          <a href="https://www.facebook.com/faysal.ibne.safir.shanto" target="_blank" rel="noreferrer" className="hover:text-cyan-400 transition font-sans">Facebook</a>
-        </div>
-      </footer>
     </div>
   );
 }

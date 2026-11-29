@@ -41,7 +41,6 @@ export default function CreativeGallerySection() {
 
             <Link
               href="/gallery"
-              data-cursor="OPEN"
               className="editorial-link font-mono text-xs tracking-[0.16em] text-[#38bdf8] uppercase"
             >
               FULL GALLERY ARCHIVE <ArrowUpRight size={14} />
@@ -56,7 +55,6 @@ export default function CreativeGallerySection() {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              data-cursor="OPEN"
               className={`font-mono text-[10px] tracking-[0.18em] uppercase px-3.5 py-1.5 border transition-colors cursor-pointer ${
                 activeCategory === cat
                   ? 'border-[#38bdf8] bg-[#38bdf8]/10 text-[#38bdf8]'
