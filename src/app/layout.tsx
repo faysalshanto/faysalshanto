@@ -27,9 +27,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://faysalshanto.vercel.app"),
-  title: "Faysal Ibne Safir Shanto — Finance, Business, Marketing & Ventures",
+  title: "Faysal Ibne Safir Shanto — Personal Portfolio",
   description:
-    "Personal portfolio of Faysal Ibne Safir Shanto, a BBA student and finance enthusiast working across business, marketing, branding, entrepreneurship and digital ventures.",
+    "Finance Enthusiast, Digital Marketer, Entrepreneur & Student Leader. Personal portfolio of Faysal Ibne Safir Shanto — BBA Finance student at BUBT, CMO at Zyvora Creative, and Founder of Study Abroad With Scholarship & Maglyn.",
   keywords: [
     "Faysal Ibne Safir Shanto",
     "Faysal Shanto",
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
     canonical: "https://faysalshanto.vercel.app",
   },
   openGraph: {
-    title: "Faysal Ibne Safir Shanto — Finance, Business, Marketing & Ventures",
+    title: "Faysal Ibne Safir Shanto — Personal Portfolio",
     description:
-      "Personal portfolio of Faysal Ibne Safir Shanto, a BBA student and finance enthusiast working across business, marketing, branding, entrepreneurship and digital ventures.",
+      "Finance Enthusiast, Digital Marketer, Entrepreneur & Student Leader. Personal portfolio of Faysal Ibne Safir Shanto.",
     url: "https://faysalshanto.vercel.app",
     siteName: "Faysal Ibne Safir Shanto",
     images: [
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
         url: "/profile.jpg",
         width: 1200,
         height: 630,
-        alt: "Faysal Ibne Safir Shanto — Finance, Business, Marketing & Ventures",
+        alt: "Faysal Ibne Safir Shanto — Personal Portfolio",
       },
     ],
     locale: "en_US",
@@ -78,9 +78,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Faysal Ibne Safir Shanto — Finance, Business, Marketing & Ventures",
+    title: "Faysal Ibne Safir Shanto — Personal Portfolio",
     description:
-      "Personal portfolio of Faysal Ibne Safir Shanto, a BBA student and finance enthusiast working across business, marketing, branding, entrepreneurship and digital ventures.",
+      "Finance Enthusiast, Digital Marketer, Entrepreneur & Student Leader. Personal portfolio of Faysal Ibne Safir Shanto.",
     images: ["/profile.jpg"],
   },
 };
@@ -156,7 +156,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#08090c] text-[#ededf0] font-sans antialiased selection:bg-[#22d3ee] selection:text-[#08090c]">
+      <body className="bg-[#05070b] text-[#f5f7fa] font-sans antialiased selection:bg-[#2563eb] selection:text-white">
         {children}
         <Analytics />
         <SpeedInsights />

@@ -4,25 +4,25 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-display), "Barlow Condensed", Impact, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-  --color-bg-primary: #08090c;
-  --color-bg-elevated: #0e1016;
-  --color-text-primary: #ededf0;
-  --color-text-muted: #8b92a5;
-  --color-accent-cyan: #22d3ee;
+  --color-bg-primary: #05070b;
+  --color-bg-elevated: #0b1120;
+  --color-text-primary: #f5f7fa;
+  --color-text-muted: #94a3b8;
+  --color-accent-primary: #2563eb;
   --color-accent-blue: #38bdf8;
-  --color-accent-warm: #f97316;
+  --color-accent-deep: #0f172a;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  background-color: #08090c;
-  color: #ededf0;
+  background-color: #05070b;
+  color: #f5f7fa;
 }
 
 body {
-  background-color: #08090c;
-  color: #ededf0;
+  background-color: #05070b;
+  color: #f5f7fa;
   line-height: 1.6;
   overflow-x: hidden;
 }

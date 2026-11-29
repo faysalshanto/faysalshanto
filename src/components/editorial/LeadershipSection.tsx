@@ -33,15 +33,15 @@ export default function LeadershipSection() {
                 }`}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
-                  <div className="lg:col-span-1 font-mono text-xs text-[#8b92a5]">
+                  <div className="lg:col-span-1 font-mono text-xs text-[#94a3b8]">
                     {String(idx + 1).padStart(2, '0')}
                   </div>
 
                   <div className="lg:col-span-4 space-y-1">
-                    <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#ededf0]">
+                    <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#f5f7fa]">
                       {item.org}
                     </h3>
-                    <p className="font-mono text-xs text-[#22d3ee] uppercase">{item.role}</p>
+                    <p className="font-mono text-xs text-[#38bdf8] uppercase">{item.role}</p>
                   </div>
 
                   <div className="lg:col-span-5 space-y-3">
@@ -52,7 +52,7 @@ export default function LeadershipSection() {
                       {item.focus.map((f) => (
                         <span
                           key={f}
-                          className="font-mono text-[10px] tracking-wide px-2.5 py-0.5 border hairline text-[#8b92a5]"
+                          className="font-mono text-[10px] tracking-wide px-2.5 py-0.5 border hairline text-[#94a3b8]"
                         >
                           {f}
                         </span>
@@ -61,12 +61,12 @@ export default function LeadershipSection() {
                   </div>
 
                   <div className="lg:col-span-2 flex lg:flex-col lg:items-end justify-between gap-2">
-                    <span className="font-mono text-xs text-[#8b92a5]">{item.period}</span>
+                    <span className="font-mono text-xs text-[#94a3b8]">{item.period}</span>
                     {item.caseStudyHref && (
                       <Link
                         href={item.caseStudyHref}
                         data-cursor="VIEW"
-                        className="editorial-link font-mono text-[11px] tracking-[0.16em] text-[#22d3ee] uppercase"
+                        className="editorial-link font-mono text-[11px] tracking-[0.16em] text-[#38bdf8] uppercase"
                       >
                         CASE STUDY <ArrowUpRight size={13} />
                       </Link>
@@ -80,16 +80,16 @@ export default function LeadershipSection() {
 
         {/* BUBT Business Club Case Study Feature */}
         <ScrollReveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border hairline bg-[#0c0e14] p-6 sm:p-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border hairline bg-[#0b1120] p-6 sm:p-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[#22d3ee] uppercase">
+              <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[#38bdf8] uppercase">
                 <span>FEATURED CASE STUDY // BUBTBC</span>
                 <span>27 PRODUCTION ASSETS</span>
               </div>
-              <h3 className="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-[0.92] text-[#ededf0]">
+              <h3 className="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-[0.92] text-[#f5f7fa]">
                 BUBT BUSINESS CLUB — VOICE OF BUSINESS
               </h3>
-              <p className="text-sm sm:text-base text-[#8b92a5] font-light leading-relaxed">
+              <p className="text-sm sm:text-base text-[#94a3b8] font-light leading-relaxed">
                 Serving as Media & Publication Secretary, directing visual strategy, brand
                 identity, stage backdrops, digital promotion, event campaigns, and print
                 collaterals for Voice of Business.
@@ -99,7 +99,7 @@ export default function LeadershipSection() {
                   (tag) => (
                     <span
                       key={tag}
-                      className="font-mono text-[10px] tracking-wide px-3 py-1 border hairline text-[#ededf0]"
+                      className="font-mono text-[10px] tracking-wide px-3 py-1 border hairline text-[#f5f7fa]"
                     >
                       {tag}
                     </span>
@@ -110,7 +110,7 @@ export default function LeadershipSection() {
                 <Link
                   href="/voice-of-business"
                   data-cursor="EXPLORE"
-                  className="inline-flex items-center gap-2.5 bg-[#22d3ee] text-[#08090c] font-mono text-xs font-semibold tracking-[0.16em] uppercase px-5 py-3 hover:bg-[#38bdf8] transition-colors"
+                  className="inline-flex items-center gap-2.5 bg-[#38bdf8] text-[#05070b] font-mono text-xs font-semibold tracking-[0.16em] uppercase px-5 py-3 hover:bg-[#38bdf8] transition-colors"
                 >
                   EXPLORE 27 ASSETS <ArrowUpRight size={15} />
                 </Link>
@@ -121,34 +121,34 @@ export default function LeadershipSection() {
               <Link
                 href="/voice-of-business"
                 data-cursor="VIEW"
-                className="col-span-2 aspect-[16/9] overflow-hidden border hairline bg-[#08090c] group"
+                className="col-span-2 aspect-[16/9] overflow-hidden border hairline bg-[#05070b] p-2 flex items-center justify-center group"
               >
                 <img
                   src="/voice-of-business/Grand Finale.png"
                   alt="Voice of Business Grand Finale Stage Visual"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-700"
                 />
               </Link>
               <Link
                 href="/voice-of-business"
                 data-cursor="VIEW"
-                className="aspect-[16/10] overflow-hidden border hairline bg-[#08090c] group"
+                className="aspect-[16/10] overflow-hidden border hairline bg-[#05070b] p-2 flex items-center justify-center group"
               >
                 <img
                   src="/voice-of-business/VOB - LOGO.png"
                   alt="Voice of Business Official Logo"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-700"
                 />
               </Link>
               <Link
                 href="/voice-of-business"
                 data-cursor="VIEW"
-                className="aspect-[16/10] overflow-hidden border hairline bg-[#08090c] group"
+                className="aspect-[16/10] overflow-hidden border hairline bg-[#05070b] p-2 flex items-center justify-center group"
               >
                 <img
                   src="/voice-of-business/VOB - Panel Discussion Banner.png"
                   alt="Voice of Business Panel Discussion Banner"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-700"
                 />
               </Link>
             </div>
@@ -159,10 +159,10 @@ export default function LeadershipSection() {
         <ScrollReveal>
           <div className="space-y-6 pt-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-3">
-              <span className="font-mono text-[11px] tracking-[0.2em] text-[#8b92a5] uppercase">
+              <span className="font-mono text-[11px] tracking-[0.2em] text-[#94a3b8] uppercase">
                 VOLUNTEERING & COMMUNITY SERVICE
               </span>
-              <span className="font-mono text-[11px] tracking-[0.16em] text-[#8b92a5] uppercase">
+              <span className="font-mono text-[11px] tracking-[0.16em] text-[#94a3b8] uppercase">
                 COMPACT ARCHIVE
               </span>
             </div>
@@ -171,16 +171,16 @@ export default function LeadershipSection() {
               {VOLUNTEERING_ITEMS.map((vol) => (
                 <div
                   key={vol.id}
-                  className="border hairline bg-[#0a0c11] p-5 space-y-2 hover:border-white/20 transition-colors"
+                  className="border hairline bg-[#0b1120] p-5 space-y-2 hover:border-white/20 transition-colors"
                 >
-                  <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#8b92a5]">
-                    <span className="text-[#22d3ee]">{vol.role.toUpperCase()}</span>
+                  <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#94a3b8]">
+                    <span className="text-[#38bdf8]">{vol.role.toUpperCase()}</span>
                     <span>{vol.period}</span>
                   </div>
-                  <h4 className="font-display text-xl uppercase tracking-tight text-[#ededf0]">
+                  <h4 className="font-display text-xl uppercase tracking-tight text-[#f5f7fa]">
                     {vol.org}
                   </h4>
-                  <p className="text-xs text-[#8b92a5] font-light leading-relaxed">
+                  <p className="text-xs text-[#94a3b8] font-light leading-relaxed">
                     {vol.summary}
                   </p>
                 </div>

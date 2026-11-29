@@ -167,9 +167,9 @@ export default function HeroSection() {
               backgroundSize: '96px 96px',
             }}
           />
-          {/* Subtle Atmospheric Light Sweep */}
-          <div className="hero-ambient-sweep absolute -top-24 right-[8%] h-[460px] w-[460px] rounded-full bg-[#22d3ee]/[0.07] blur-[150px]" />
-          <div className="absolute bottom-[-10%] left-[12%] h-[360px] w-[360px] rounded-full bg-[#38bdf8]/[0.04] blur-[140px]" />
+          {/* Subtle Atmospheric Navy/Blue Light Sweep */}
+          <div className="hero-ambient-sweep absolute -top-24 right-[8%] h-[460px] w-[460px] rounded-full bg-[#2563eb]/[0.12] blur-[150px]" />
+          <div className="absolute bottom-[-10%] left-[12%] h-[360px] w-[360px] rounded-full bg-[#38bdf8]/[0.06] blur-[140px]" />
         </div>
       </div>
 
@@ -182,10 +182,10 @@ export default function HeroSection() {
 
       {/* Top Metadata Bar */}
       <div className="relative z-10 max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 border-b hairline pb-4">
-        <span className="font-mono text-[11px] tracking-[0.22em] text-[#22d3ee] uppercase">
+        <span className="font-mono text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase">
           / 01 — INTRO
         </span>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tracking-[0.16em] text-[#8b92a5] uppercase">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tracking-[0.16em] text-[#94a3b8] uppercase">
           <span>BASED IN // DHAKA, BANGLADESH</span>
           <span className="hidden sm:inline">•</span>
           <span>STATUS // BUILDING</span>
@@ -200,7 +200,7 @@ export default function HeroSection() {
           className="lg:col-span-8 space-y-6 will-change-transform"
         >
           <p
-            className={`font-mono text-xs sm:text-sm tracking-[0.22em] text-[#22d3ee] uppercase transition-all duration-1000 ease-out ${
+            className={`font-mono text-xs sm:text-sm tracking-[0.22em] text-[#38bdf8] uppercase transition-all duration-1000 ease-out ${
               settled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
@@ -208,19 +208,25 @@ export default function HeroSection() {
           </p>
 
           <h1
-            className={`font-display text-[clamp(3.6rem,11vw,9.2rem)] font-semibold uppercase tracking-[-0.02em] leading-[0.86] text-[#ededf0] transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`font-display text-[clamp(4.4rem,13.5vw,11rem)] font-semibold uppercase tracking-[-0.025em] leading-[0.84] text-[#f5f7fa] transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
               settled
                 ? 'opacity-100 translate-y-0 [clip-path:inset(0_0_0%_0)]'
                 : 'opacity-0 translate-y-8 [clip-path:inset(0_0_24%_0)]'
             }`}
           >
-            <span className="block">FAYSAL</span>
-            <span className="block text-[#ededf0]/90">IBNE SAFIR</span>
-            <span className="block text-[#22d3ee]">SHANTO.</span>
+            FAYSAL
           </h1>
 
           <p
-            className={`max-w-xl text-sm sm:text-base text-[#8b92a5] font-light leading-relaxed pt-2 transition-all duration-1000 delay-300 ease-out ${
+            className={`font-mono text-xs sm:text-sm tracking-[0.26em] text-[#94a3b8] uppercase transition-all duration-1000 delay-200 ease-out ${
+              settled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+          >
+            Ibne Safir Shanto
+          </p>
+
+          <p
+            className={`max-w-xl text-sm sm:text-base text-[#94a3b8] font-light leading-relaxed pt-1 transition-all duration-1000 delay-300 ease-out ${
               settled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
@@ -228,31 +234,34 @@ export default function HeroSection() {
           </p>
         </div>
 
-        {/* Plane 2: Midground Subject Portrait (Clean 2D Depth Separation, No 3D Distortion) */}
+        {/* Plane 2: Midground Subject Portrait (Integrated Dark Navy Atmosphere, No Harsh Border) */}
         <div
           ref={subjectLayerRef}
-          className="lg:col-span-4 flex flex-col items-start lg:items-end gap-4 will-change-transform"
+          className="lg:col-span-4 flex flex-col items-start lg:items-end gap-4 will-change-transform relative"
         >
           <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-6 rounded-full bg-[#2563eb]/[0.14] blur-[72px]"
+          />
+          <div
             data-cursor="VIEW"
-            className="hero-camera-subject relative w-full max-w-[290px] sm:max-w-[320px] aspect-[4/5] overflow-hidden border hairline bg-[#0e1016] group shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+            className="hero-camera-subject relative w-full max-w-[300px] sm:max-w-[330px] aspect-[4/5] overflow-hidden rounded-2xl bg-[#0b1120] group"
           >
             <img
               src="/profile.jpg"
               alt="Faysal Ibne Safir Shanto"
-              className="w-full h-full object-cover object-top grayscale-[22%] contrast-[1.06] group-hover:grayscale-0 group-hover:scale-[1.04] transition-all duration-700"
+              className="w-full h-full object-cover object-top contrast-[1.04] group-hover:scale-[1.03] transition-transform duration-700"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090c] via-transparent to-transparent opacity-75" />
-            {/* Subtle Rim Light Frame */}
-            <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
-            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-[#ededf0]/90 uppercase">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070b] via-[#05070b]/10 to-transparent opacity-85" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#05070b]/45" />
+            <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-[#f5f7fa]/90 uppercase">
               <span>BBA // FINANCE</span>
-              <span className="text-[#22d3ee]">BUBT</span>
+              <span className="text-[#38bdf8]">BUBT</span>
             </div>
           </div>
 
           <div
-            className={`font-mono text-[10px] tracking-[0.18em] text-[#8b92a5] uppercase space-y-1 lg:text-right transition-opacity duration-1000 delay-500 ${
+            className={`font-mono text-[10px] tracking-[0.18em] text-[#94a3b8] uppercase space-y-1 lg:text-right transition-opacity duration-1000 delay-500 ${
               settled ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -267,12 +276,12 @@ export default function HeroSection() {
         <a
           href="#manifesto"
           data-cursor="EXPLORE"
-          className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.2em] text-[#8b92a5] hover:text-[#22d3ee] transition-colors uppercase"
+          className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.2em] text-[#94a3b8] hover:text-[#38bdf8] transition-colors uppercase"
         >
           <ArrowDown size={14} className="animate-bounce" />
           <span>SCROLL TO EXPLORE</span>
         </a>
-        <span className="font-mono text-[11px] tracking-[0.18em] text-[#8b92a5] uppercase hidden sm:inline">
+        <span className="font-mono text-[11px] tracking-[0.18em] text-[#94a3b8] uppercase hidden sm:inline">
           DHAKA, BD
         </span>
       </div>

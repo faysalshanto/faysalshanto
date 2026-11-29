@@ -14,10 +14,11 @@ import AchievementsSection from '@/components/editorial/AchievementsSection';
 import SkillsSection from '@/components/editorial/SkillsSection';
 import ContactSection from '@/components/editorial/ContactSection';
 import FinalFrame from '@/components/editorial/FinalFrame';
+import BackToTop from '@/components/editorial/BackToTop';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#08090c] text-[#ededf0] relative">
+    <div className="min-h-screen bg-[#05070b] text-[#f5f7fa] relative">
       {/* Subtle Film Grain Overlay */}
       <div className="film-grain" aria-hidden="true" />
 
@@ -45,6 +46,9 @@ export default function Home() {
 
       {/* Closing Film Frame */}
       <FinalFrame />
+
+      {/* Floating Back to Top */}
+      <BackToTop />
     </div>
   );
 }

@@ -78,11 +78,11 @@ export interface SkillCategory {
 
 export const SITE_IDENTITY = {
   name: 'Faysal Ibne Safir Shanto',
-  shortName: 'FAYSAL / SHANTO',
+  shortName: 'FAYSAL',
   location: 'DHAKA, BANGLADESH',
   campus: 'Bangladesh University of Business and Technology (BUBT), Rupnagar, Mirpur-2, Dhaka-1216',
   email: 'faysal.shanto.official@gmail.com',
-  descriptor: 'FINANCE × BUSINESS × DIGITAL × VENTURES',
+  descriptor: 'Finance Enthusiast | Digital Marketer | Entrepreneur | Student Leader',
   heroCopy:
     'A finance-focused business student building brands, communities and digital ventures at the intersection of business, creativity and technology.',
   socials: [
@@ -604,51 +604,50 @@ export const ACHIEVEMENTS = [
 
 export const SKILL_MATRIX: SkillCategory[] = [
   {
-    id: 'business',
-    label: 'BUSINESS',
+    id: 'finance-business',
+    label: 'Finance & Business',
     code: '01 / FIN-STRAT',
-    skills: ['Finance', 'Business Strategy', 'Market Research', 'Entrepreneurship'],
+    skills: [
+      'Financial Analysis',
+      'Corporate Finance',
+      'Business Strategy',
+      'Entrepreneurship',
+      'Market Research',
+    ],
   },
   {
-    id: 'marketing',
-    label: 'MARKETING',
+    id: 'marketing-growth',
+    label: 'Marketing & Growth',
     code: '02 / GROWTH',
     skills: [
       'Digital Marketing',
       'Social Media Strategy',
+      'Brand Strategy',
       'Content Strategy',
-      'Brand Positioning',
-      'Community Growth',
-      'Public Relations',
+      'Campaign Planning',
     ],
   },
   {
     id: 'creative',
-    label: 'CREATIVE',
+    label: 'Creative',
     code: '03 / DIRECTION',
     skills: [
       'Graphic Design',
-      'Brand Identity',
-      'Creative Direction',
       'Visual Communication',
-      'Campaign Design',
+      'Creative Direction',
+      'Presentation Design',
+      'Video Content',
     ],
   },
   {
-    id: 'digital',
-    label: 'DIGITAL / TECHNOLOGY',
-    code: '04 / SYSTEMS',
-    skills: ['AI Tools', 'Automation', 'Digital Product Thinking', 'Web Platforms'],
-  },
-  {
-    id: 'leadership',
-    label: 'LEADERSHIP',
-    code: '05 / EXECUTION',
+    id: 'technology-ai',
+    label: 'Technology & AI',
+    code: '04 / WORKFLOWS',
     skills: [
-      'Event Management',
-      'Team Coordination',
-      'Community Building',
-      'Stakeholder Communication',
+      'AI-Assisted Workflows',
+      'Digital Tools',
+      'Automation',
+      'Web & Technology Awareness',
     ],
   },
 ];

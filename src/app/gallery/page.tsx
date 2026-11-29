@@ -51,12 +51,12 @@ export default function GalleryPage() {
               key={item.id}
               className="glass-panel glow-border p-4 rounded-3xl flex flex-col justify-between space-y-4 group transition-all duration-300 hover:border-blue-500/50"
             >
-              {/* Image Container with Overflow Hidden for Hover Zoom */}
-              <div className="overflow-hidden rounded-2xl bg-gray-900 aspect-[4/3] relative">
+              {/* Image Container with object-contain so posters/covers are never cropped */}
+              <div className="overflow-hidden rounded-2xl bg-[#05070b] p-3 aspect-[4/3] relative flex items-center justify-center">
                 <img
                   src={item.src}
                   alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                 />
               </div>
 

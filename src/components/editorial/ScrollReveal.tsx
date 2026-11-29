@@ -61,17 +61,17 @@ export function SectionHeader({ code, meta, title }: SectionHeaderProps) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
-        <span className="font-mono text-[11px] tracking-[0.22em] text-[#22d3ee] uppercase">
+        <span className="font-mono text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase">
           {code}
         </span>
         {meta && (
-          <span className="font-mono text-[11px] tracking-[0.18em] text-[#8b92a5] uppercase">
+          <span className="font-mono text-[11px] tracking-[0.18em] text-[#94a3b8] uppercase">
             {meta}
           </span>
         )}
       </div>
       {title && (
-        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight uppercase text-[#ededf0] leading-[0.95]">
+        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight uppercase text-[#f5f7fa] leading-[0.98]">
           {title}
         </h2>
       )}

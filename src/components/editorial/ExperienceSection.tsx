@@ -38,15 +38,15 @@ export default function ExperienceSection() {
                 data-cursor="OPEN"
                 className={`font-mono text-[11px] tracking-[0.18em] uppercase px-4 py-2 border transition-colors cursor-pointer ${
                   filter === tab
-                    ? 'border-[#22d3ee] bg-[#22d3ee]/10 text-[#22d3ee]'
-                    : 'hairline text-[#8b92a5] hover:text-[#ededf0]'
+                    ? 'border-[#38bdf8] bg-[#38bdf8]/10 text-[#38bdf8]'
+                    : 'hairline text-[#94a3b8] hover:text-[#f5f7fa]'
                 }`}
               >
                 {tab}
               </button>
             ))}
           </div>
-          <span className="font-mono text-[11px] tracking-[0.16em] text-[#8b92a5] uppercase">
+          <span className="font-mono text-[11px] tracking-[0.16em] text-[#94a3b8] uppercase">
             {visibleExperiences.length} ROLES INDEXED
           </span>
         </div>
@@ -70,11 +70,11 @@ export default function ExperienceSection() {
                   className="w-full text-left py-6 sm:py-7 px-2 sm:px-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center cursor-pointer"
                 >
                   <div className="md:col-span-2 flex items-center gap-3">
-                    <span className="font-mono text-xs text-[#22d3ee]">{exp.order}</span>
+                    <span className="font-mono text-xs text-[#38bdf8]">{exp.order}</span>
                     <span
                       className={`font-mono text-[10px] tracking-[0.16em] px-2 py-0.5 border uppercase ${
                         exp.status === 'CURRENT'
-                          ? 'border-[#22d3ee]/40 text-[#22d3ee]'
+                          ? 'border-[#38bdf8]/40 text-[#38bdf8]'
                           : 'border-[#f97316]/40 text-[#f97316]'
                       }`}
                     >
@@ -83,19 +83,19 @@ export default function ExperienceSection() {
                   </div>
 
                   <div className="md:col-span-5">
-                    <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#ededf0]">
+                    <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#f5f7fa]">
                       {exp.org}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#8b92a5] mt-0.5">{exp.role}</p>
+                    <p className="text-xs sm:text-sm text-[#94a3b8] mt-0.5">{exp.role}</p>
                   </div>
 
-                  <div className="md:col-span-3 font-mono text-xs text-[#8b92a5] uppercase">
+                  <div className="md:col-span-3 font-mono text-xs text-[#94a3b8] uppercase">
                     {exp.period}
                   </div>
 
-                  <div className="md:col-span-2 flex md:justify-end items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#ededf0] uppercase">
+                  <div className="md:col-span-2 flex md:justify-end items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#f5f7fa] uppercase">
                     <span>{isExpanded ? 'CLOSE' : 'EXPLORE'}</span>
-                    <span className="text-[#22d3ee]">{isExpanded ? '−' : '+'}</span>
+                    <span className="text-[#38bdf8]">{isExpanded ? '−' : '+'}</span>
                   </div>
                 </button>
 
@@ -109,7 +109,7 @@ export default function ExperienceSection() {
                         {exp.focus.map((tag) => (
                           <span
                             key={tag}
-                            className="font-mono text-[11px] tracking-wide px-3 py-1 border hairline text-[#8b92a5]"
+                            className="font-mono text-[11px] tracking-wide px-3 py-1 border hairline text-[#94a3b8]"
                           >
                             {tag}
                           </span>
@@ -123,7 +123,7 @@ export default function ExperienceSection() {
                           target="_blank"
                           rel="noreferrer"
                           data-cursor="OPEN"
-                          className="editorial-link font-mono text-xs tracking-[0.16em] text-[#22d3ee] uppercase"
+                          className="editorial-link font-mono text-xs tracking-[0.16em] text-[#38bdf8] uppercase"
                         >
                           VISIT PLATFORM <ArrowUpRight size={14} />
                         </a>
@@ -138,55 +138,55 @@ export default function ExperienceSection() {
 
         {/* Dedicated Hult Prize Career Progression */}
         <ScrollReveal className="pt-8">
-          <div className="border hairline bg-[#0c0e14] p-6 sm:p-10 space-y-8">
+          <div className="border hairline bg-[#0b1120] p-6 sm:p-10 space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline pb-4">
-              <span className="font-mono text-[11px] tracking-[0.22em] text-[#22d3ee] uppercase">
+              <span className="font-mono text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase">
                 LEADERSHIP PROGRESSION // HULT PRIZE AT BUBT
               </span>
-              <span className="font-mono text-[11px] tracking-[0.18em] text-[#8b92a5] uppercase">
+              <span className="font-mono text-[11px] tracking-[0.18em] text-[#94a3b8] uppercase">
                 2025–26 → 2026–27
               </span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-11 gap-6 items-stretch">
               {/* Step 1: 2025-26 Volunteer */}
-              <div className="lg:col-span-5 border hairline bg-[#08090c] p-6 space-y-4">
+              <div className="lg:col-span-5 border hairline bg-[#05070b] p-6 space-y-4">
                 <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em]">
                   <span className="text-[#f97316]">{HULT_PROGRESSION.past.status}</span>
-                  <span className="text-[#8b92a5]">{HULT_PROGRESSION.past.cycle}</span>
+                  <span className="text-[#94a3b8]">{HULT_PROGRESSION.past.cycle}</span>
                 </div>
                 <div>
-                  <h3 className="font-display text-3xl sm:text-4xl uppercase text-[#ededf0] tracking-tight">
+                  <h3 className="font-display text-3xl sm:text-4xl uppercase text-[#f5f7fa] tracking-tight">
                     {HULT_PROGRESSION.past.role}
                   </h3>
-                  <p className="font-mono text-xs text-[#8b92a5] uppercase mt-1">
+                  <p className="font-mono text-xs text-[#94a3b8] uppercase mt-1">
                     {HULT_PROGRESSION.past.org}
                   </p>
                 </div>
-                <p className="text-xs sm:text-sm text-[#8b92a5] font-light leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#94a3b8] font-light leading-relaxed">
                   {HULT_PROGRESSION.past.description}
                 </p>
               </div>
 
               {/* Progression Connector */}
               <div className="lg:col-span-1 flex items-center justify-center py-2">
-                <div className="flex lg:flex-col items-center gap-2 text-[#22d3ee]">
+                <div className="flex lg:flex-col items-center gap-2 text-[#38bdf8]">
                   <span className="font-mono text-[10px] tracking-[0.2em] uppercase">NEXT</span>
                   <ArrowDown size={20} className="lg:rotate-[-90deg]" />
                 </div>
               </div>
 
               {/* Step 2: 2026-27 Associate Director */}
-              <div className="lg:col-span-5 border border-[#22d3ee]/40 bg-[#08090c] p-6 space-y-4">
+              <div className="lg:col-span-5 border border-[#38bdf8]/40 bg-[#05070b] p-6 space-y-4">
                 <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em]">
-                  <span className="text-[#22d3ee]">{HULT_PROGRESSION.current.status}</span>
-                  <span className="text-[#ededf0]">{HULT_PROGRESSION.current.cycle}</span>
+                  <span className="text-[#38bdf8]">{HULT_PROGRESSION.current.status}</span>
+                  <span className="text-[#f5f7fa]">{HULT_PROGRESSION.current.cycle}</span>
                 </div>
                 <div>
-                  <h3 className="font-display text-2xl sm:text-3xl uppercase text-[#ededf0] tracking-tight leading-tight">
+                  <h3 className="font-display text-2xl sm:text-3xl uppercase text-[#f5f7fa] tracking-tight leading-tight">
                     {HULT_PROGRESSION.current.role}
                   </h3>
-                  <p className="font-mono text-xs text-[#22d3ee] uppercase mt-1.5">
+                  <p className="font-mono text-xs text-[#38bdf8] uppercase mt-1.5">
                     {HULT_PROGRESSION.current.org}
                   </p>
                 </div>
@@ -197,7 +197,7 @@ export default function ExperienceSection() {
                   {HULT_PROGRESSION.current.focus.map((item) => (
                     <span
                       key={item}
-                      className="font-mono text-[10px] tracking-wide px-2.5 py-1 border hairline text-[#8b92a5]"
+                      className="font-mono text-[10px] tracking-wide px-2.5 py-1 border hairline text-[#94a3b8]"
                     >
                       {item}
                     </span>
