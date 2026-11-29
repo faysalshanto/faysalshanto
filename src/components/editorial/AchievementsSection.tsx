@@ -106,12 +106,12 @@ export default function AchievementsSection() {
                 <span className="text-[#94a3b8] block">NOVEMBER 14–15, 2026</span>
               </div>
 
-              <h3 className="font-display text-5xl sm:text-6xl md:text-7xl uppercase tracking-[-0.02em] leading-[0.88] text-[#f5f7fa]">
+              <h3 className="type-statement uppercase text-[#f5f7fa]">
                 GALACTIC
                 <span className="block text-[#38bdf8]">TEAM MEMBER</span>
               </h3>
 
-              <p className="text-sm sm:text-base text-[#94a3b8] font-light leading-relaxed">
+              <p className="type-body text-[#94a3b8]">
                 {NASA_ACHIEVEMENT.citation}
               </p>
 
@@ -156,12 +156,12 @@ export default function AchievementsSection() {
                 </span>
               </div>
               <div className="space-y-1">
-                <h4 className="font-display text-2xl uppercase tracking-tight text-[#f5f7fa]">
+                <h4 className="type-card uppercase text-[#f5f7fa]">
                   {ach.title}
                 </h4>
                 <p className="font-mono text-[11px] text-[#38bdf8] uppercase">{ach.org}</p>
               </div>
-              <p className="text-xs text-[#94a3b8] font-light leading-relaxed">{ach.note}</p>
+              <p className="text-sm text-[#94a3b8] leading-relaxed">{ach.note}</p>
             </div>
           ))}
         </div>

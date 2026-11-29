@@ -83,10 +83,10 @@ export default function ExperienceSection() {
                   </div>
 
                   <div className="md:col-span-5">
-                    <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#f5f7fa]">
+                    <h3 className="type-card uppercase text-[#f5f7fa]">
                       {exp.org}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#94a3b8] mt-0.5">{exp.role}</p>
+                    <p className="text-sm text-[#94a3b8] mt-0.5">{exp.role}</p>
                   </div>
 
                   <div className="md:col-span-3 font-mono text-xs text-[#94a3b8] uppercase">
@@ -102,7 +102,7 @@ export default function ExperienceSection() {
                 {isExpanded && (
                   <div className="px-2 sm:px-4 pb-8 pt-2 grid grid-cols-1 md:grid-cols-12 gap-6">
                     <div className="md:col-start-3 md:col-span-7 space-y-4">
-                      <p className="text-sm sm:text-base text-[#c4c9d4] font-light leading-relaxed">
+                      <p className="type-body text-[#cbd5e1]">
                         {exp.summary}
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -156,14 +156,14 @@ export default function ExperienceSection() {
                   <span className="text-[#94a3b8]">{HULT_PROGRESSION.past.cycle}</span>
                 </div>
                 <div>
-                  <h3 className="font-display text-3xl sm:text-4xl uppercase text-[#f5f7fa] tracking-tight">
+                  <h3 className="type-card uppercase text-[#f5f7fa]">
                     {HULT_PROGRESSION.past.role}
                   </h3>
                   <p className="font-mono text-xs text-[#94a3b8] uppercase mt-1">
                     {HULT_PROGRESSION.past.org}
                   </p>
                 </div>
-                <p className="text-xs sm:text-sm text-[#94a3b8] font-light leading-relaxed">
+                <p className="type-body text-[#94a3b8]">
                   {HULT_PROGRESSION.past.description}
                 </p>
               </div>
@@ -171,26 +171,26 @@ export default function ExperienceSection() {
               {/* Progression Connector */}
               <div className="lg:col-span-1 flex items-center justify-center py-2">
                 <div className="flex lg:flex-col items-center gap-2 text-[#38bdf8]">
-                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase">NEXT</span>
+                  <span className="font-mono text-[10px] tracking-[0.16em] uppercase">NEXT</span>
                   <ArrowDown size={20} className="lg:rotate-[-90deg]" />
                 </div>
               </div>
 
               {/* Step 2: 2026-27 Associate Director */}
               <div className="lg:col-span-5 border border-[#38bdf8]/40 bg-[#05070b] p-6 space-y-4">
-                <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em]">
+                <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.14em]">
                   <span className="text-[#38bdf8]">{HULT_PROGRESSION.current.status}</span>
                   <span className="text-[#f5f7fa]">{HULT_PROGRESSION.current.cycle}</span>
                 </div>
                 <div>
-                  <h3 className="font-display text-2xl sm:text-3xl uppercase text-[#f5f7fa] tracking-tight leading-tight">
+                  <h3 className="type-card uppercase text-[#f5f7fa]">
                     {HULT_PROGRESSION.current.role}
                   </h3>
                   <p className="font-mono text-xs text-[#38bdf8] uppercase mt-1.5">
                     {HULT_PROGRESSION.current.org}
                   </p>
                 </div>
-                <p className="text-xs sm:text-sm text-[#c4c9d4] font-light leading-relaxed">
+                <p className="type-body text-[#cbd5e1]">
                   {HULT_PROGRESSION.current.description}
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-2">

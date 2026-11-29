@@ -37,13 +37,13 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
           {/* Left: Large Editorial Statement */}
           <ScrollReveal variant="clip" className="lg:col-span-6 space-y-6">
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold uppercase tracking-tight leading-[0.94] text-[#f5f7fa]">
+            <h2 className="type-statement uppercase text-[#f5f7fa]">
               FINANCE-FOCUSED
               <span className="block text-[#94a3b8]">BUSINESS STUDENT</span>
               <span className="block text-[#38bdf8]">BUILDING IN PUBLIC.</span>
             </h2>
 
-            <div className="pt-4 border-t hairline space-y-2 font-mono text-xs tracking-[0.16em] uppercase">
+            <div className="pt-4 border-t hairline space-y-2 type-label uppercase">
               <p className="text-[#94a3b8]">LONG-TERM DIRECTION</p>
               <p className="text-[#f5f7fa]">
                 FINANCE + BUSINESS + STRATEGY + ENTREPRENEURSHIP
@@ -53,7 +53,7 @@ export default function AboutSection() {
 
           {/* Right: Biography & Structured Metadata */}
           <ScrollReveal delayMs={100} className="lg:col-span-6 space-y-8">
-            <div className="space-y-4 text-sm sm:text-base text-[#c4c9d4] font-light leading-relaxed">
+            <div className="space-y-4 type-body text-[#cbd5e1]">
               <p>
                 I am a Finance enthusiast and BBA student at{' '}
                 <span className="text-[#f5f7fa] font-normal">

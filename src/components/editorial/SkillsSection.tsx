@@ -16,7 +16,7 @@ export default function SkillsSection() {
               <span className="font-mono text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase block">
                 CAPABILITY MATRIX
               </span>
-              <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-tight text-[#f5f7fa]">
+              <h2 className="type-section uppercase text-[#f5f7fa]">
                 DISCIPLINES & CAPABILITIES
               </h2>
             </div>
@@ -47,7 +47,7 @@ export default function SkillsSection() {
                       {cat.code}
                     </span>
                     <span
-                      className={`font-display text-2xl sm:text-3xl uppercase tracking-tight transition-colors ${
+                      className={`type-card uppercase transition-colors ${
                         isSelected ? 'text-[#38bdf8]' : 'text-[#f5f7fa]'
                       }`}
                     >

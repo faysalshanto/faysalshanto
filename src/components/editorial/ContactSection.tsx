@@ -29,10 +29,10 @@ export default function ContactSection() {
               <span className="font-mono text-[10px] tracking-[0.2em] text-[#38bdf8] uppercase">
                 WRITING & ESSAYS // {blogPosts[0]?.date}
               </span>
-              <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#f5f7fa]">
+              <h3 className="type-card uppercase text-[#f5f7fa]">
                 {blogPosts[0]?.title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#94a3b8] font-light">
+              <p className="type-body text-[#94a3b8]">
                 {blogPosts[0]?.excerpt}
               </p>
             </div>
@@ -65,7 +65,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left: Closing Statement & Verified Contact Info */}
           <ScrollReveal variant="clip" className="lg:col-span-6 space-y-8">
-            <h2 className="font-display text-[clamp(3.2rem,8vw,6.4rem)] font-semibold uppercase tracking-[-0.02em] leading-[0.88] text-[#f5f7fa]">
+            <h2 className="type-statement uppercase text-[#f5f7fa]">
               LET&apos;S BUILD
               <span className="block text-[#94a3b8]">SOMETHING</span>
               <span className="block text-[#38bdf8]">MEANINGFUL.</span>

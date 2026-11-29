@@ -22,12 +22,12 @@ export default function AcademicSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           {/* Editorial Giant Typography */}
           <ScrollReveal variant="clip" className="lg:col-span-6 space-y-4">
-            <div className="font-display text-[clamp(3.5rem,9vw,7.5rem)] font-semibold uppercase tracking-[-0.02em] leading-[0.86] text-[#f5f7fa]">
+            <div className="type-statement uppercase text-[#f5f7fa]">
               <span className="block">{ACADEMIC_PROFILE.degree}</span>
               <span className="block text-[#94a3b8]">/</span>
               <span className="block text-[#38bdf8]">{ACADEMIC_PROFILE.direction}</span>
             </div>
-            <p className="font-mono text-xs sm:text-sm tracking-[0.14em] text-[#f5f7fa] uppercase pt-2">
+            <p className="font-mono text-xs sm:text-sm tracking-[0.12em] text-[#f5f7fa] uppercase pt-2">
               {ACADEMIC_PROFILE.institution}
             </p>
           </ScrollReveal>
@@ -35,7 +35,7 @@ export default function AcademicSection() {
           {/* Interests & Future Direction */}
           <ScrollReveal delayMs={100} className="lg:col-span-6 space-y-8">
             <div className="space-y-3">
-              <p className="font-mono text-[11px] tracking-[0.2em] text-[#94a3b8] uppercase">
+              <p className="type-label text-[#94a3b8] uppercase">
                 CORE ACADEMIC INTERESTS
               </p>
               <div className="flex flex-wrap gap-2">
@@ -56,13 +56,13 @@ export default function AcademicSection() {
                   key={goal.label}
                   className="border hairline p-4 bg-[#05070b] space-y-1.5"
                 >
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-[#f97316] uppercase">
+                  <span className="type-label text-[#f97316] uppercase">
                     FUTURE GOAL
                   </span>
-                  <h3 className="font-display text-2xl uppercase tracking-tight text-[#f5f7fa]">
+                  <h3 className="type-card uppercase text-[#f5f7fa]">
                     {goal.label}
                   </h3>
-                  <p className="text-xs text-[#94a3b8]">{goal.note}</p>
+                  <p className="text-sm text-[#94a3b8] leading-relaxed">{goal.note}</p>
                 </div>
               ))}
             </div>

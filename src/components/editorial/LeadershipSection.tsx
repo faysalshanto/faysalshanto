@@ -38,14 +38,14 @@ export default function LeadershipSection() {
                   </div>
 
                   <div className="lg:col-span-4 space-y-1">
-                    <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#f5f7fa]">
+                    <h3 className="type-card uppercase text-[#f5f7fa]">
                       {item.org}
                     </h3>
                     <p className="font-mono text-xs text-[#38bdf8] uppercase">{item.role}</p>
                   </div>
 
                   <div className="lg:col-span-5 space-y-3">
-                    <p className="text-sm text-[#c4c9d4] font-light leading-relaxed">
+                    <p className="type-body text-[#cbd5e1]">
                       {item.summary}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -86,10 +86,10 @@ export default function LeadershipSection() {
                 <span>FEATURED CASE STUDY // BUBTBC</span>
                 <span>27 PRODUCTION ASSETS</span>
               </div>
-              <h3 className="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-[0.92] text-[#f5f7fa]">
+              <h3 className="type-section uppercase text-[#f5f7fa]">
                 BUBT BUSINESS CLUB — VOICE OF BUSINESS
               </h3>
-              <p className="text-sm sm:text-base text-[#94a3b8] font-light leading-relaxed">
+              <p className="type-body text-[#94a3b8]">
                 Serving as Media & Publication Secretary, directing visual strategy, brand
                 identity, stage backdrops, digital promotion, event campaigns, and print
                 collaterals for Voice of Business.

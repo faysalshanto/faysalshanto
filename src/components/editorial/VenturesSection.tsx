@@ -29,10 +29,10 @@ export default function VenturesSection() {
                       <span className="text-[#94a3b8]">{'//'}</span>
                       <span className="text-[#94a3b8]">{venture.status}</span>
                     </div>
-                    <h3 className="font-display text-4xl sm:text-6xl uppercase tracking-tight leading-[0.9] text-[#f5f7fa]">
+                    <h3 className="type-section uppercase text-[#f5f7fa]">
                       {venture.name}
                       {venture.shortName && (
-                        <span className="text-[#38bdf8] ml-3 text-3xl sm:text-4xl">
+                        <span className="text-[#38bdf8] ml-3 text-xl sm:text-2xl">
                           ({venture.shortName})
                         </span>
                       )}
@@ -57,7 +57,7 @@ export default function VenturesSection() {
                 {/* Body */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                   <div className="lg:col-span-7 space-y-6">
-                    <p className="text-base sm:text-lg text-[#c4c9d4] font-light leading-relaxed">
+                    <p className="type-body text-[#cbd5e1]">
                       {venture.positioning}
                     </p>
                     <div className="flex flex-wrap gap-2">

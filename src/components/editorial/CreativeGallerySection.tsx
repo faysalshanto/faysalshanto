@@ -34,7 +34,7 @@ export default function CreativeGallerySection() {
               <span className="font-mono text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase block">
                 CREATIVE DIRECTION & DESIGN ARCHIVE
               </span>
-              <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-tight text-[#f5f7fa]">
+              <h2 className="type-section uppercase text-[#f5f7fa]">
                 VISUAL EXHIBITION
               </h2>
             </div>
@@ -98,10 +98,10 @@ export default function CreativeGallerySection() {
                     <span className="text-[#38bdf8]">{item.org}</span>
                     <span>{item.category}</span>
                   </div>
-                  <h3 className="font-display text-xl sm:text-2xl uppercase tracking-tight text-[#f5f7fa] line-clamp-2 min-h-[2.3em]">
+                  <h3 className="type-card uppercase text-[#f5f7fa] line-clamp-2 min-h-[2.3em]">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#94a3b8] font-light leading-relaxed line-clamp-3 min-h-[3.8em]">
+                  <p className="text-sm text-[#94a3b8] leading-relaxed line-clamp-3 min-h-[3.8em]">
                     {item.description}
                   </p>
                 </div>

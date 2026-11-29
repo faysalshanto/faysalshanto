@@ -35,6 +35,53 @@ body {
   font-family: var(--font-mono), ui-monospace, monospace;
 }
 
+/* Centralized Editorial Typography Scale */
+.type-hero {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: clamp(3.25rem, 9.5vw, 7.75rem);
+  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.type-section {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.type-statement {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: clamp(1.85rem, 4.2vw, 3.35rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.type-card {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.type-body {
+  font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+.type-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
 /* Subtle Film Grain Overlay */
 .film-grain {
   position: fixed;

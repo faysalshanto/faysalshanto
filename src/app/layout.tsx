@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     siteName: "Faysal Ibne Safir Shanto",
     images: [
       {
-        url: "/profile.jpg",
+        url: "/faysal-portrait-og.jpg",
         width: 1200,
         height: 630,
         alt: "Faysal Ibne Safir Shanto — Personal Portfolio",
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     title: "Faysal Ibne Safir Shanto — Personal Portfolio",
     description:
       "Finance Enthusiast, Digital Marketer, Entrepreneur & Student Leader. Personal portfolio of Faysal Ibne Safir Shanto.",
-    images: ["/profile.jpg"],
+    images: ["/faysal-portrait-og.jpg"],
   },
 };
 
@@ -91,7 +91,7 @@ const personSchema = {
   name: "Faysal Ibne Safir Shanto",
   alternateName: ["Faysal Shanto", "Faysal Safir"],
   url: "https://faysalshanto.vercel.app",
-  image: "https://faysalshanto.vercel.app/profile.jpg",
+  image: "https://faysalshanto.vercel.app/faysal-portrait-og.jpg",
   jobTitle: "CMO at Zyvora Creative | Founder at SAWS & Maglyn | BBA Finance Student",
   description:
     "Personal portfolio of Faysal Ibne Safir Shanto, a BBA student and finance enthusiast working across business, marketing, branding, entrepreneurship and digital ventures.",

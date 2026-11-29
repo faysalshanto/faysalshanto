@@ -13,11 +13,11 @@ export default function FinalFrame() {
     <footer className="relative py-16 sm:py-20 px-5 sm:px-8 md:px-12 bg-[#05070b] border-t hairline">
       <div className="max-w-7xl mx-auto space-y-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-tight text-[#f5f7fa]">
+          <div className="space-y-1.5">
+            <p className="font-display text-xl sm:text-2xl font-semibold uppercase tracking-tight text-[#f5f7fa]">
               {SITE_IDENTITY.name}
             </p>
-            <p className="font-mono text-xs tracking-[0.16em] text-[#94a3b8]">
+            <p className="font-mono text-xs tracking-[0.12em] text-[#94a3b8]">
               {SITE_IDENTITY.descriptor}
             </p>
           </div>

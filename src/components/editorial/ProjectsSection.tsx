@@ -85,10 +85,10 @@ export default function ProjectsSection() {
                     <span className="font-mono text-[10px] tracking-[0.18em] text-[#94a3b8] uppercase block">
                       {project.category}
                     </span>
-                    <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#f5f7fa] group-hover:text-[#38bdf8] transition-colors leading-[0.98] line-clamp-2 min-h-[2.4em]">
+                    <h3 className="type-card uppercase text-[#f5f7fa] group-hover:text-[#38bdf8] transition-colors line-clamp-2 min-h-[2.4em]">
                       {project.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#94a3b8] font-light leading-relaxed line-clamp-3 min-h-[4.2em]">
+                    <p className="text-sm text-[#94a3b8] leading-relaxed line-clamp-3 min-h-[4.2em]">
                       {project.description}
                     </p>
                   </div>
