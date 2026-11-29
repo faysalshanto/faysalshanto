@@ -1,0 +1,194 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { LEADERSHIP_ROLES, VOLUNTEERING_ITEMS } from '@/data/portfolio';
+import { ScrollReveal, SectionHeader } from './ScrollReveal';
+
+export default function LeadershipSection() {
+  const [hoveredId, setHoveredId] = useState<string | null>(LEADERSHIP_ROLES[0].id);
+
+  return (
+    <section id="leadership" className="py-24 sm:py-32 px-5 sm:px-8 md:px-12 border-b hairline">
+      <div className="max-w-7xl mx-auto space-y-20">
+        <ScrollReveal>
+          <SectionHeader
+            code="/ 04 — LEADERSHIP"
+            meta="STUDENT LEADERSHIP × COMMUNITIES"
+            title="BUILT THROUGH COMMUNITIES."
+          />
+        </ScrollReveal>
+
+        {/* Interactive Leadership Directory */}
+        <div className="divide-y hairline border-y hairline">
+          {LEADERSHIP_ROLES.map((item, idx) => {
+            const isActive = hoveredId === item.id;
+            return (
+              <div
+                key={item.id}
+                onMouseEnter={() => setHoveredId(item.id)}
+                className={`py-6 sm:py-8 px-2 sm:px-4 transition-colors duration-300 ${
+                  isActive ? 'bg-white/[0.02]' : ''
+                }`}
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+                  <div className="lg:col-span-1 font-mono text-xs text-[#8b92a5]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </div>
+
+                  <div className="lg:col-span-4 space-y-1">
+                    <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#ededf0]">
+                      {item.org}
+                    </h3>
+                    <p className="font-mono text-xs text-[#22d3ee] uppercase">{item.role}</p>
+                  </div>
+
+                  <div className="lg:col-span-5 space-y-3">
+                    <p className="text-sm text-[#c4c9d4] font-light leading-relaxed">
+                      {item.summary}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.focus.map((f) => (
+                        <span
+                          key={f}
+                          className="font-mono text-[10px] tracking-wide px-2.5 py-0.5 border hairline text-[#8b92a5]"
+                        >
+                          {f}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-2 flex lg:flex-col lg:items-end justify-between gap-2">
+                    <span className="font-mono text-xs text-[#8b92a5]">{item.period}</span>
+                    {item.caseStudyHref && (
+                      <Link
+                        href={item.caseStudyHref}
+                        data-cursor="VIEW"
+                        className="editorial-link font-mono text-[11px] tracking-[0.16em] text-[#22d3ee] uppercase"
+                      >
+                        CASE STUDY <ArrowUpRight size={13} />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* BUBT Business Club Case Study Feature */}
+        <ScrollReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border hairline bg-[#0c0e14] p-6 sm:p-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[#22d3ee] uppercase">
+                <span>FEATURED CASE STUDY // BUBTBC</span>
+                <span>27 PRODUCTION ASSETS</span>
+              </div>
+              <h3 className="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-[0.92] text-[#ededf0]">
+                BUBT BUSINESS CLUB — VOICE OF BUSINESS
+              </h3>
+              <p className="text-sm sm:text-base text-[#8b92a5] font-light leading-relaxed">
+                Serving as Media & Publication Secretary, directing visual strategy, brand
+                identity, stage backdrops, digital promotion, event campaigns, and print
+                collaterals for Voice of Business.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {['Visual Strategy', 'Brand Identity', 'Stage Backdrops', 'Print Collaterals', 'Digital Promotion'].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[10px] tracking-wide px-3 py-1 border hairline text-[#ededf0]"
+                    >
+                      {tag}
+                    </span>
+                  )
+                )}
+              </div>
+              <div className="pt-2">
+                <Link
+                  href="/voice-of-business"
+                  data-cursor="EXPLORE"
+                  className="inline-flex items-center gap-2.5 bg-[#22d3ee] text-[#08090c] font-mono text-xs font-semibold tracking-[0.16em] uppercase px-5 py-3 hover:bg-[#38bdf8] transition-colors"
+                >
+                  EXPLORE 27 ASSETS <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 grid grid-cols-2 gap-3">
+              <Link
+                href="/voice-of-business"
+                data-cursor="VIEW"
+                className="col-span-2 aspect-[16/9] overflow-hidden border hairline bg-[#08090c] group"
+              >
+                <img
+                  src="/voice-of-business/Grand Finale.png"
+                  alt="Voice of Business Grand Finale Stage Visual"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </Link>
+              <Link
+                href="/voice-of-business"
+                data-cursor="VIEW"
+                className="aspect-[16/10] overflow-hidden border hairline bg-[#08090c] group"
+              >
+                <img
+                  src="/voice-of-business/VOB - LOGO.png"
+                  alt="Voice of Business Official Logo"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </Link>
+              <Link
+                href="/voice-of-business"
+                data-cursor="VIEW"
+                className="aspect-[16/10] overflow-hidden border hairline bg-[#08090c] group"
+              >
+                <img
+                  src="/voice-of-business/VOB - Panel Discussion Banner.png"
+                  alt="Voice of Business Panel Discussion Banner"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </Link>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        {/* Compact Volunteering Section */}
+        <ScrollReveal>
+          <div className="space-y-6 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-3">
+              <span className="font-mono text-[11px] tracking-[0.2em] text-[#8b92a5] uppercase">
+                VOLUNTEERING & COMMUNITY SERVICE
+              </span>
+              <span className="font-mono text-[11px] tracking-[0.16em] text-[#8b92a5] uppercase">
+                COMPACT ARCHIVE
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {VOLUNTEERING_ITEMS.map((vol) => (
+                <div
+                  key={vol.id}
+                  className="border hairline bg-[#0a0c11] p-5 space-y-2 hover:border-white/20 transition-colors"
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#8b92a5]">
+                    <span className="text-[#22d3ee]">{vol.role.toUpperCase()}</span>
+                    <span>{vol.period}</span>
+                  </div>
+                  <h4 className="font-display text-xl uppercase tracking-tight text-[#ededf0]">
+                    {vol.org}
+                  </h4>
+                  <p className="text-xs text-[#8b92a5] font-light leading-relaxed">
+                    {vol.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+}

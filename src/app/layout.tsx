@@ -1,21 +1,46 @@
 import type { Metadata } from "next";
+import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://faysalshanto.vercel.app"),
-  title: "Faysal Ibne Safir Shanto | Digital Marketer, Startup Founder & Student Leader",
+  title: "Faysal Ibne Safir Shanto — Finance, Business, Marketing & Ventures",
   description:
-    "Official portfolio of Faysal Ibne Safir Shanto. Digital Marketer, Startup Founder, Media & Publication Secretary at BUBT Business Club.",
+    "Personal portfolio of Faysal Ibne Safir Shanto, a BBA student and finance enthusiast working across business, marketing, branding, entrepreneurship and digital ventures.",
   keywords: [
     "Faysal Ibne Safir Shanto",
     "Faysal Shanto",
-    "Faysal Safir",
+    "Finance",
+    "Business Strategy",
+    "Digital Marketing",
+    "Zyvora Creative",
+    "Study Abroad With Scholarship",
+    "Maglyn",
     "BUBT Business Club",
-    "Voice of Business",
-    "Digital Marketer Bangladesh",
-    "Maglyn Founder",
+    "EF Hult Prize at BUBT",
   ],
   authors: [{ name: "Faysal Ibne Safir Shanto", url: "https://faysalshanto.vercel.app" }],
   creator: "Faysal Ibne Safir Shanto",
@@ -35,9 +60,9 @@ export const metadata: Metadata = {
     canonical: "https://faysalshanto.vercel.app",
   },
   openGraph: {
-    title: "Faysal Ibne Safir Shanto | Digital Marketer, Startup Founder & Student Leader",
+    title: "Faysal Ibne Safir Shanto — Finance, Business, Marketing & Ventures",
     description:
-      "Official portfolio of Faysal Ibne Safir Shanto. Digital Marketer, Startup Founder, Media & Publication Secretary at BUBT Business Club.",
+      "Personal portfolio of Faysal Ibne Safir Shanto, a BBA student and finance enthusiast working across business, marketing, branding, entrepreneurship and digital ventures.",
     url: "https://faysalshanto.vercel.app",
     siteName: "Faysal Ibne Safir Shanto",
     images: [
@@ -45,7 +70,7 @@ export const metadata: Metadata = {
         url: "/profile.jpg",
         width: 1200,
         height: 630,
-        alt: "Faysal Ibne Safir Shanto — Digital Marketer & Startup Founder",
+        alt: "Faysal Ibne Safir Shanto — Finance, Business, Marketing & Ventures",
       },
     ],
     locale: "en_US",
@@ -53,9 +78,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Faysal Ibne Safir Shanto | Digital Marketer, Startup Founder & Student Leader",
+    title: "Faysal Ibne Safir Shanto — Finance, Business, Marketing & Ventures",
     description:
-      "Official portfolio of Faysal Ibne Safir Shanto. Digital Marketer, Startup Founder, Media & Publication Secretary at BUBT Business Club.",
+      "Personal portfolio of Faysal Ibne Safir Shanto, a BBA student and finance enthusiast working across business, marketing, branding, entrepreneurship and digital ventures.",
     images: ["/profile.jpg"],
   },
 };
@@ -67,10 +92,20 @@ const personSchema = {
   alternateName: ["Faysal Shanto", "Faysal Safir"],
   url: "https://faysalshanto.vercel.app",
   image: "https://faysalshanto.vercel.app/profile.jpg",
-  jobTitle: "Digital Marketer, Startup Founder & Student Leader",
+  jobTitle: "CMO at Zyvora Creative | Founder at SAWS & Maglyn | BBA Finance Student",
   description:
-    "Official portfolio of Faysal Ibne Safir Shanto. Digital Marketer, Startup Founder, Media & Publication Secretary at BUBT Business Club.",
+    "Personal portfolio of Faysal Ibne Safir Shanto, a BBA student and finance enthusiast working across business, marketing, branding, entrepreneurship and digital ventures.",
   worksFor: [
+    {
+      "@type": "Organization",
+      name: "Zyvora Creative",
+      url: "https://zyvoracreative.com",
+    },
+    {
+      "@type": "Organization",
+      name: "Study Abroad With Scholarship (SAWS)",
+      url: "https://saws-bd.vercel.app",
+    },
     {
       "@type": "Organization",
       name: "Maglyn",
@@ -88,16 +123,18 @@ const personSchema = {
   },
   sameAs: [
     "https://www.linkedin.com/in/faysal-ibne-safir-shanto/",
+    "https://github.com/faysalshanto",
     "https://www.facebook.com/faysal.ibne.safir.shanto",
-    "https://www.instagram.com/faysal.shanto",
+    "https://www.instagram.com/faysal_shanto_16/",
     "https://faysalshanto.vercel.app",
   ],
   knowsAbout: [
+    "Finance",
+    "Corporate Finance",
+    "Business Strategy",
     "Digital Marketing",
-    "Brand Identity Design",
-    "Startup Growth & Building",
-    "Public Speaking & Media Leadership",
-    "Visual Communications",
+    "Brand Strategy",
+    "Entrepreneurship",
   ],
 };
 
@@ -107,7 +144,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html
+      lang="en"
+      className={`dark ${barlowCondensed.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
@@ -116,7 +156,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#07090e] text-slate-100 antialiased selection:bg-cyan-500 selection:text-black">
+      <body className="bg-[#08090c] text-[#ededf0] font-sans antialiased selection:bg-[#22d3ee] selection:text-[#08090c]">
         {children}
         <Analytics />
         <SpeedInsights />
