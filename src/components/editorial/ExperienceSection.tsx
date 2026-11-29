@@ -27,6 +27,33 @@ export default function ExperienceSection() {
           />
         </ScrollReveal>
 
+        {/* Finance & Business Strategy Visual Anchor */}
+        <ScrollReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 border hairline bg-[#0b1120] p-5 sm:p-6 items-center">
+            <div className="lg:col-span-5 aspect-[16/10] overflow-hidden border hairline bg-[#05070b] relative">
+              <img
+                src="/images/finance-analysis.webp"
+                alt="Financial and business strategy analytics workspace"
+                loading="lazy"
+                className="w-full h-full object-cover brightness-90 contrast-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070b]/75 via-transparent to-transparent" />
+            </div>
+            <div className="lg:col-span-7 space-y-2">
+              <span className="type-label text-[#38bdf8] uppercase block">
+                FINANCE × BUSINESS × GROWTH
+              </span>
+              <h3 className="type-card uppercase text-[#f5f7fa]">
+                Building across brand strategy, digital growth, and venture operations.
+              </h3>
+              <p className="type-body text-[#94a3b8]">
+                Combining analytical business thinking with hands-on marketing, sales growth, and
+                community leadership across active ventures and campus organizations.
+              </p>
+            </div>
+          </div>
+        </ScrollReveal>
+
         {/* Filter Controls */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline pb-4">
           <div className="flex items-center gap-2">

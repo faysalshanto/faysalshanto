@@ -61,10 +61,10 @@ export default function SkillsSection() {
             })}
           </div>
 
-          {/* Active Matrix Display */}
-          <div className="lg:col-span-7 border hairline bg-[#05070b] p-6 sm:p-10 min-h-[300px] flex flex-col justify-between">
+          {/* Active Matrix Display + Digital/Marketing Visual */}
+          <div className="lg:col-span-7 border hairline bg-[#05070b] p-6 sm:p-8 flex flex-col justify-between gap-6">
             {SKILL_MATRIX.filter((c) => c.id === activeCat).map((cat) => (
-              <div key={cat.id} className="space-y-8">
+              <div key={cat.id} className="space-y-6">
                 <div className="flex items-center justify-between border-b hairline pb-4 font-mono text-[11px] tracking-[0.18em] uppercase">
                   <span className="text-[#38bdf8]">{cat.label}</span>
                   <span className="text-[#94a3b8]">{cat.code}</span>
@@ -86,9 +86,19 @@ export default function SkillsSection() {
               </div>
             ))}
 
-            <p className="font-mono text-[10px] tracking-[0.18em] text-[#94a3b8] uppercase pt-8">
-              APPLIED ACROSS VENTURES, ACADEMIC FINANCE & STUDENT LEADERSHIP
-            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center pt-4 border-t hairline">
+              <div className="sm:col-span-5 aspect-[16/10] overflow-hidden border hairline bg-[#0b1120]">
+                <img
+                  src="/images/digital-marketing.webp"
+                  alt="Digital marketing analytics and growth strategy workspace"
+                  loading="lazy"
+                  className="w-full h-full object-cover brightness-90 contrast-105"
+                />
+              </div>
+              <p className="sm:col-span-7 type-label text-[#94a3b8] uppercase leading-relaxed">
+                APPLIED ACROSS VENTURES, ACADEMIC FINANCE &amp; STUDENT LEADERSHIP
+              </p>
+            </div>
           </div>
         </div>
       </div>

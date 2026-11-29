@@ -20,6 +20,33 @@ export default function LeadershipSection() {
           />
         </ScrollReveal>
 
+        {/* Leadership & Event Execution Visual Anchor */}
+        <ScrollReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 border hairline bg-[#0b1120] p-5 sm:p-6 items-center">
+            <div className="lg:col-span-7 space-y-2">
+              <span className="type-label text-[#38bdf8] uppercase block">
+                CAMPUS &amp; COMMUNITY EXECUTION
+              </span>
+              <h3 className="type-card uppercase text-[#f5f7fa]">
+                Leading student organizations, flagship events, and cross-functional teams.
+              </h3>
+              <p className="type-body text-[#94a3b8]">
+                From BUBT Business Club and EF Hult Prize at BUBT to Leo Club of Dhaka Century Plus
+                and BNCC cadet training.
+              </p>
+            </div>
+            <div className="lg:col-span-5 aspect-[16/10] overflow-hidden border hairline bg-[#05070b] relative">
+              <img
+                src="/images/leadership.webp"
+                alt="University seminar and student leadership event stage"
+                loading="lazy"
+                className="w-full h-full object-cover brightness-90 contrast-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070b]/75 via-transparent to-transparent" />
+            </div>
+          </div>
+        </ScrollReveal>
+
         {/* Interactive Leadership Directory */}
         <div className="divide-y hairline border-y hairline">
           {LEADERSHIP_ROLES.map((item, idx) => {
