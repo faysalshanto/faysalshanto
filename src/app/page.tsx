@@ -3,6 +3,7 @@ import CustomCursor from '@/components/editorial/CustomCursor';
 import FloatingNav from '@/components/editorial/FloatingNav';
 import HeroSection from '@/components/editorial/HeroSection';
 import ManifestoSection from '@/components/editorial/ManifestoSection';
+import WorkedWithSection from '@/components/editorial/WorkedWithSection';
 import AboutSection from '@/components/editorial/AboutSection';
 import AcademicSection from '@/components/editorial/AcademicSection';
 import ExperienceSection from '@/components/editorial/ExperienceSection';
@@ -33,6 +34,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <ManifestoSection />
+        <WorkedWithSection />
         <AboutSection />
         <AcademicSection />
         <ExperienceSection />
