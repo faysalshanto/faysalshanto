@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { ecaData } from '@/data/eca';
 import { blogPosts } from '@/data/blog';
+import { VOLUNTEERING_ITEMS } from '@/data/portfolio';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://faysalshanto.vercel.app';
@@ -47,5 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...blogRoutes, ...ecaRoutes];
+  const volunteeringRoutes: MetadataRoute.Sitemap = VOLUNTEERING_ITEMS.map((item) => ({
+    url: `${baseUrl}/volunteering/${item.slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...blogRoutes, ...ecaRoutes, ...volunteeringRoutes];
 }

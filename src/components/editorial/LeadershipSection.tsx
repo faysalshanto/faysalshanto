@@ -184,33 +184,42 @@ export default function LeadershipSection() {
 
         {/* Compact Volunteering Section */}
         <ScrollReveal>
-          <div className="space-y-6 pt-4">
+          <div id="volunteering" className="space-y-6 pt-4 scroll-mt-24">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-3">
               <span className="font-mono text-[11px] tracking-[0.2em] text-[#94a3b8] uppercase">
                 VOLUNTEERING & COMMUNITY SERVICE
               </span>
               <span className="font-mono text-[11px] tracking-[0.16em] text-[#94a3b8] uppercase">
-                COMPACT ARCHIVE
+                EXPERIENCE ARCHIVE
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {VOLUNTEERING_ITEMS.map((vol) => (
-                <div
+                <Link
                   key={vol.id}
-                  className="border hairline bg-[#0b1120] p-5 space-y-2 hover:border-white/20 transition-colors"
+                  href={`/volunteering/${vol.slug}`}
+                  className="group flex flex-col justify-between border hairline bg-[#0b1120] p-5 space-y-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#19BFEF]/40 hover:bg-[#0e1629] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#19BFEF]"
                 >
-                  <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#94a3b8]">
-                    <span className="text-[#19BFEF]">{vol.role.toUpperCase()}</span>
-                    <span>{vol.period}</span>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em] text-[#94a3b8]">
+                      <span className="text-[#19BFEF]">{vol.role.toUpperCase()}</span>
+                      <span className="shrink-0">{vol.period}</span>
+                    </div>
+                    <div className="flex items-start justify-between gap-3">
+                      <h4 className="font-display text-xl uppercase tracking-tight text-[#f5f7fa] group-hover:text-white transition-colors">
+                        {vol.org}
+                      </h4>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="w-4 h-4 mt-1 shrink-0 text-[#94a3b8]/50 transition-all duration-300 group-hover:text-[#19BFEF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </div>
                   </div>
-                  <h4 className="font-display text-xl uppercase tracking-tight text-[#f5f7fa]">
-                    {vol.org}
-                  </h4>
                   <p className="text-xs text-[#94a3b8] font-light leading-relaxed">
                     {vol.summary}
                   </p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

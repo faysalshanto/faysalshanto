@@ -23,10 +23,19 @@ export interface LeadershipItem {
 
 export interface VolunteeringItem {
   id: string;
+  slug: string;
   org: string;
   role: string;
+  category: string;
   period: string;
+  location?: string;
   summary: string;
+  introduction: string;
+  responsibilities: string[];
+  contributions: string[];
+  image: string;
+  imageAlt: string;
+  imageFit?: 'cover' | 'contain';
 }
 
 export interface VentureItem {
@@ -329,45 +338,135 @@ export const LEADERSHIP_ROLES: LeadershipItem[] = [
 export const VOLUNTEERING_ITEMS: VolunteeringItem[] = [
   {
     id: 'hult-25-26',
+    slug: 'hult-prize-at-bubt',
     org: 'Hult Prize at BUBT',
     role: 'Volunteer',
+    category: 'Campus Entrepreneurship',
     period: '2025–2026',
+    location: 'BUBT, Dhaka',
     summary: 'Supported campus entrepreneurship programs, team activities, and event execution.',
+    introduction:
+      'Volunteered with Hult Prize at BUBT to support campus entrepreneurship initiatives, participant team activities, and on-ground event execution.',
+    responsibilities: [
+      'Supported campus entrepreneurship programs and participant team activities',
+      'Assisted with on-ground event execution and session coordination',
+    ],
+    contributions: [
+      'Contributed to the smooth execution of campus-level Hult Prize activities at BUBT',
+    ],
+    image: '/images/volunteering/hult-prize-bubt.webp',
+    imageAlt: 'Speaker presenting on stage at a campus entrepreneurship pitch event',
+    imageFit: 'cover',
   },
   {
     id: 'basis-forum',
+    slug: 'basis-students-forum',
     org: "BASIS Students' Forum",
     role: 'Volunteer & Coordinator',
+    category: 'Technology & Industry',
     period: '2025 – Present',
+    location: 'Dhaka, Bangladesh',
     summary: 'Coordinated technology-focused programs and industry engagement workshops.',
+    introduction:
+      "Serving as Volunteer & Coordinator with BASIS Students' Forum, supporting technology-focused student programs and industry engagement workshops.",
+    responsibilities: [
+      'Coordinated technology-focused student programs and campus sessions',
+      'Supported industry engagement workshops and participant coordination',
+    ],
+    contributions: [
+      'Helped connect student participation with technology and industry-focused initiatives',
+    ],
+    image: '/images/volunteering/basis-students-forum.webp',
+    imageAlt: 'Students collaborating on laptops during a technology workshop',
+    imageFit: 'cover',
   },
   {
     id: 'icpc-2025',
+    slug: 'icpc-asia-dhaka-regional-contest-2025',
     org: 'ICPC Asia Dhaka Regional Contest 2025',
     role: 'Volunteer',
+    category: 'Competitive Programming',
     period: '2025',
+    location: 'Dhaka, Bangladesh',
     summary: 'Supported contest operations, delegate coordination, and event management.',
+    introduction:
+      'Volunteered and participated at the ICPC Asia Dhaka Regional Contest 2025, supporting contest operations, delegate coordination, technical setup, and official event management.',
+    responsibilities: [
+      'Supported contest operations and official event management',
+      'Assisted with delegate coordination and technical setup',
+    ],
+    contributions: [
+      'Contributed to orderly contest logistics and participant support during the 2025 Dhaka Regional Contest',
+    ],
+    image: '/images/volunteering/icpc-dhaka-2025.webp',
+    imageAlt: 'Programming code displayed on a dark monitor during a coding contest',
+    imageFit: 'cover',
   },
   {
     id: 'leo-service',
+    slug: 'leo-club-of-dhaka-century-plus',
     org: 'Leo Club of Dhaka Century Plus',
     role: 'Community Service',
+    category: 'Community Welfare',
     period: '2026 – Present',
+    location: 'Dhaka, Bangladesh',
     summary: 'Community welfare campaigns including health and awareness seminars.',
+    introduction:
+      "Engaged in community welfare and social impact initiatives with Leo Club of Dhaka Century Plus, including health and awareness outreach such as the Women's Reproductive Health & Infertility Awareness Seminar.",
+    responsibilities: [
+      'Supported community welfare campaigns and public outreach activities',
+      "Assisted in organizing health and awareness seminars including the Women's Reproductive Health & Infertility Awareness Seminar",
+    ],
+    contributions: [
+      'Contributed to community-focused health awareness and social welfare engagement',
+    ],
+    image: '/images/volunteering/leo-club-dhaka.webp',
+    imageAlt: 'Healthcare outreach visual representing community health and awareness seminars',
+    imageFit: 'cover',
   },
   {
     id: 'space-camp-vol',
+    slug: 'space-innovation-camp',
     org: 'Space Innovation Camp',
     role: 'Crew Facilitator',
+    category: 'Youth STEM & Space',
     period: '2026 – Present',
+    location: 'Dhaka, Bangladesh',
     summary: 'Youth STEM activity facilitation and crew logistics.',
+    introduction:
+      'Serving as Crew Facilitator at Space Innovation Camp, supporting youth STEM activity facilitation, participant guidance, and crew logistics.',
+    responsibilities: [
+      'Facilitated youth STEM and space-themed learning activities',
+      'Supported crew logistics and on-site session coordination',
+    ],
+    contributions: [
+      'Helped deliver structured STEM engagement experiences for participating youth',
+    ],
+    image: '/images/volunteering/space-innovation-camp.webp',
+    imageAlt: 'Space rocket launch representing youth STEM and space innovation activities',
+    imageFit: 'cover',
   },
   {
     id: 'bncc-vol',
+    slug: 'bangladesh-national-cadet-corps-bncc',
     org: 'Bangladesh National Cadet Corps (BNCC)',
     role: 'Cadet Leadership / Training',
+    category: 'Cadet Leadership',
     period: '2023 – 2024',
+    location: 'Bangladesh',
     summary: 'Military-style training, drills, and discipline development.',
+    introduction:
+      'Participated in Bangladesh National Cadet Corps (BNCC) cadet training, focusing on military-style drills, discipline development, and structured team leadership.',
+    responsibilities: [
+      'Completed structured military-style drills and cadet training',
+      'Practiced squad discipline, formation standards, and leadership fundamentals',
+    ],
+    contributions: [
+      'Developed foundational discipline, resilience, and team coordination through cadet service',
+    ],
+    image: '/images/volunteering/bncc-cadet.webp',
+    imageAlt: 'Uniformed cadets standing in disciplined parade formation',
+    imageFit: 'cover',
   },
 ];
 
