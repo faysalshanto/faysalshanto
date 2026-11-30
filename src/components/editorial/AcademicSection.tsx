@@ -21,7 +21,7 @@ export default function AcademicSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           {/* Editorial Giant Typography + Academic Visual */}
-          <ScrollReveal variant="clip" className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
               <div className="type-statement uppercase text-[#f5f7fa]">
                 <span className="block">{ACADEMIC_PROFILE.degree}</span>
@@ -37,7 +37,6 @@ export default function AcademicSection() {
               <img
                 src="/images/academic-foundation.webp"
                 alt="University library shelves representing BBA Finance academic foundation at BUBT"
-                loading="lazy"
                 className="w-full h-full object-cover brightness-90 contrast-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070b]/80 via-transparent to-transparent" />
@@ -45,7 +44,7 @@ export default function AcademicSection() {
                 BUBT // HIGHER EDUCATION
               </span>
             </div>
-          </ScrollReveal>
+          </div>
 
           {/* Interests & Future Direction */}
           <ScrollReveal delayMs={100} className="lg:col-span-6 space-y-8">

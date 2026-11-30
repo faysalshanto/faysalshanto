@@ -1,29 +1,74 @@
 import { NextResponse } from 'next/server';
+import {
+  checkRateLimit,
+  getClientIp,
+  isAllowedOrigin,
+  isValidEmail,
+  methodNotAllowed,
+  NO_STORE_HEADERS,
+  readJsonWithLimit,
+  sanitizeSingleLine,
+} from '@/lib/security';
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const { email } = body;
+  const reqId = crypto.randomUUID().slice(0, 8);
 
-    // Email validation
-    if (!email || typeof email !== 'string' || !email.includes('@')) {
+  try {
+    if (!isAllowedOrigin(request)) {
       return NextResponse.json(
-        { success: false, message: 'Please enter a valid email address.' },
-        { status: 400 }
+        { success: false, message: 'Cross-origin request rejected.' },
+        { status: 403, headers: NO_STORE_HEADERS }
       );
     }
 
-    const trimmedEmail = email.trim();
+    const ip = getClientIp(request);
+    const rate = await checkRateLimit(ip, 'newsletter', 5, 10 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'Too many attempts. Please wait a few minutes before trying again.',
+        },
+        {
+          status: 429,
+          headers: {
+            ...NO_STORE_HEADERS,
+            'Retry-After': String(rate.retryAfterSec),
+          },
+        }
+      );
+    }
+
+    const bodyResult = await readJsonWithLimit(request, 4 * 1024);
+    if (!bodyResult.ok) {
+      return NextResponse.json(
+        { success: false, message: bodyResult.message },
+        { status: bodyResult.status, headers: NO_STORE_HEADERS }
+      );
+    }
+
+    const body = bodyResult.data;
+
+    // Honeypot check
+    if (typeof body.website === 'string' && body.website.trim().length > 0) {
+      return NextResponse.json(
+        { success: true, message: "You're on the list. See you in your inbox." },
+        { status: 200, headers: NO_STORE_HEADERS }
+      );
+    }
+
+    const email = sanitizeSingleLine(body.email, 254);
+    if (!isValidEmail(email)) {
+      return NextResponse.json(
+        { success: false, message: 'Please enter a valid email address.' },
+        { status: 400, headers: NO_STORE_HEADERS }
+      );
+    }
+
     let isSuccess = false;
-    let errorMessage = 'Failed to process subscription. Please try again.';
+    const web3Key = process.env.WEB3FORMS_ACCESS_KEY || process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
-    // 1. Send via Web3Forms API to faysal.shanto.official@gmail.com
-    const web3Key =
-      process.env.WEB3FORMS_ACCESS_KEY ||
-      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
-      '34828451-c749-4c08-ae14-3a611387235f';
-
-    if (web3Key) {
+    if (web3Key && web3Key !== 'your_web3forms_access_key_here') {
       try {
         const web3Res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -33,70 +78,69 @@ export async function POST(request: Request) {
           },
           body: JSON.stringify({
             access_key: web3Key,
-            email: trimmedEmail,
-            subject: `New Newsletter Subscriber: ${trimmedEmail}`,
+            email,
+            subject: `New Newsletter Subscriber: ${email}`,
             from_name: 'Faysal Portfolio Newsletter',
-            message: `New subscriber email recorded: ${trimmedEmail}`,
+            message: `New subscriber email recorded: ${email}`,
             form_name: 'Newsletter Subscription',
             to_email: 'faysal.shanto.official@gmail.com',
           }),
         });
 
-        const web3Data = await web3Res.json().catch(() => null);
+        const web3Data = (await web3Res.json().catch(() => null)) as { success?: boolean } | null;
         if (web3Res.ok && web3Data?.success) {
           isSuccess = true;
-        } else if (web3Data?.message) {
-          errorMessage = web3Data.message;
         }
-      } catch (web3Err) {
-        console.error('Web3Forms Newsletter submission error:', web3Err);
+      } catch {
+        console.error(`[newsletter:${reqId}] Web3Forms request failed`);
       }
     }
 
-    // 2. Google Apps Script / Sheet API integration (if configured)
-    const googleSheetUrl =
-      process.env.GOOGLE_SHEET_NEWSLETTER_URL ||
-      process.env.NEXT_PUBLIC_GOOGLE_SHEET_NEWSLETTER_URL;
-
+    const googleSheetUrl = process.env.GOOGLE_SHEET_NEWSLETTER_URL;
     if (googleSheetUrl) {
       try {
         const sheetRes = await fetch(googleSheetUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            email: trimmedEmail,
+            email,
             timestamp: new Date().toISOString(),
             source: 'Faysal Portfolio Website Newsletter',
           }),
         });
-
         if (sheetRes.ok) {
           isSuccess = true;
         }
-      } catch (sheetErr) {
-        console.error('Google Sheet Newsletter log error:', sheetErr);
+      } catch {
+        console.error(`[newsletter:${reqId}] Google Sheet log failed`);
       }
     }
 
     if (isSuccess) {
-      return NextResponse.json({
-        success: true,
-        message: 'Thank you for subscribing! You are now on the mailing list.',
-      });
-    } else {
       return NextResponse.json(
-        { success: false, message: errorMessage },
-        { status: 400 }
+        {
+          success: true,
+          message: "You're on the list. See you in your inbox.",
+        },
+        { status: 200, headers: NO_STORE_HEADERS }
       );
     }
-  } catch (error: any) {
-    console.error('Newsletter API route error:', error);
+
     return NextResponse.json(
-      {
-        success: false,
-        message: 'An internal server error occurred. Please try again.',
-      },
-      { status: 500 }
+      { success: false, message: 'Subscription service is currently unavailable.' },
+      { status: 503, headers: NO_STORE_HEADERS }
+    );
+  } catch {
+    console.error(`[newsletter:${reqId}] Unhandled newsletter route error`);
+    return NextResponse.json(
+      { success: false, message: 'An internal error occurred. Please try again.' },
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }
+
+export const GET = methodNotAllowed;
+export const PUT = methodNotAllowed;
+export const PATCH = methodNotAllowed;
+export const DELETE = methodNotAllowed;
+export const OPTIONS = methodNotAllowed;

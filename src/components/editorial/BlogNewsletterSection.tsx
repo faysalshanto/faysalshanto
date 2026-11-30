@@ -11,6 +11,7 @@ export default function BlogNewsletterSection() {
   const secondaryPost = blogPosts[1];
 
   const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -27,61 +28,23 @@ export default function BlogNewsletterSection() {
     setErrorMessage(null);
 
     try {
-      let isSuccess = false;
-      let errorMsg = 'Unable to subscribe right now. Please try again.';
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trimmed, website }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
 
-      try {
-        const res = await fetch('/api/newsletter', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: trimmed }),
-        });
-        const data = await res.json().catch(() => null);
-        if (res.ok && data?.success) {
-          isSuccess = true;
-        } else if (data?.message) {
-          errorMsg = data.message;
-        }
-      } catch {
-        // Fallback to direct Web3Forms endpoint if API route is unavailable
-      }
-
-      if (!isSuccess) {
-        const accessKey =
-          process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
-          '34828451-c749-4c08-ae14-3a611387235f';
-
-        const web3Res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            access_key: accessKey,
-            email: trimmed,
-            subject: `New Newsletter Subscriber: ${trimmed}`,
-            from_name: 'Faysal Portfolio Newsletter',
-            message: `New subscriber email: ${trimmed}`,
-            form_name: 'Newsletter Subscription',
-            to_email: 'faysal.shanto.official@gmail.com',
-          }),
-        });
-
-        const web3Data = await web3Res.json().catch(() => null);
-        if (web3Res.ok && web3Data?.success) {
-          isSuccess = true;
-        } else if (web3Data?.message) {
-          errorMsg = web3Data.message;
-        }
-      }
-
-      if (isSuccess) {
+      if (res.ok && data?.success) {
         setStatus('success');
         setEmail('');
+        setWebsite('');
       } else {
         setStatus('error');
-        setErrorMessage(errorMsg);
+        setErrorMessage(data?.message || 'Unable to subscribe right now. Please try again.');
       }
     } catch {
       setStatus('error');
@@ -287,6 +250,16 @@ export default function BlogNewsletterSection() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubscribe} noValidate className="space-y-3">
+                    <input
+                      type="text"
+                      name="website"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
                     <label htmlFor="newsletter-email" className="sr-only">
                       Email address
                     </label>

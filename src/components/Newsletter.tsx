@@ -16,66 +16,24 @@ export default function Newsletter() {
     setErrorMessage(null);
 
     try {
-      let isSuccess = false;
-      let errorMsg = 'Failed to subscribe. Please try again.';
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
 
-      // Attempt 1: Next.js API route /api/newsletter
-      try {
-        const res = await fetch('/api/newsletter', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
-        });
+      const data = (await res.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
 
-        const data = await res.json();
-        if (res.ok && data.success) {
-          isSuccess = true;
-        } else if (data.message) {
-          errorMsg = data.message;
-        }
-      } catch {
-        // Fallback to direct Web3Forms endpoint if API route is unreachable
-      }
-
-      // Attempt 2: Direct Web3Forms API submission fallback
-      if (!isSuccess) {
-        const accessKey =
-          process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
-          '34828451-c749-4c08-ae14-3a611387235f';
-
-        const web3Res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            access_key: accessKey,
-            email,
-            subject: `New Newsletter Subscriber: ${email}`,
-            from_name: 'Faysal Portfolio Newsletter',
-            message: `New subscriber email: ${email}`,
-            form_name: 'Newsletter Subscription',
-            to_email: 'faysal.shanto.official@gmail.com',
-          }),
-        });
-
-        const web3Data = await web3Res.json();
-        if (web3Res.ok && web3Data.success) {
-          isSuccess = true;
-        } else if (web3Data.message) {
-          errorMsg = web3Data.message;
-        }
-      }
-
-      if (isSuccess) {
+      if (res.ok && data?.success) {
         setStatus('success');
       } else {
         setStatus('error');
-        setErrorMessage(errorMsg);
+        setErrorMessage(data?.message || 'Failed to subscribe. Please try again.');
       }
-    } catch (err: unknown) {
-      console.error('Subscription error:', err);
+    } catch {
       setStatus('error');
       setErrorMessage('Network connection error. Please check your internet and try again.');
     }

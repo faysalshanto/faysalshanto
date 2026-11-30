@@ -9,8 +9,10 @@ export function ContactForm() {
     lastName: '',
     email: '',
     message: '',
+    website: '', // honeypot
   });
 
+  const [startedAt, setStartedAt] = useState<number>(() => Date.now());
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -27,73 +29,36 @@ export function ContactForm() {
     setErrorMessage(null);
 
     const fullName = `${formData.firstName} ${formData.lastName}`.trim();
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '34828451-c749-4c08-ae14-3a611387235f';
 
     try {
-      let isSuccess = false;
-      let errorMsg = 'Failed to send message. Please try again.';
+      const apiRes = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          name: fullName,
+          email: formData.email,
+          message: formData.message,
+          website: formData.website,
+          startedAt,
+        }),
+      });
 
-      // Attempt 1: Try internal API route /api/contact
-      try {
-        const apiRes = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            firstName: formData.firstName,
-            lastName: formData.lastName,
-            name: fullName,
-            email: formData.email,
-            message: formData.message,
-          }),
-        });
+      const apiData = (await apiRes.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
 
-        const apiData = await apiRes.json();
-        if (apiRes.ok && apiData.success) {
-          isSuccess = true;
-        } else if (apiData.message) {
-          errorMsg = apiData.message;
-        }
-      } catch {
-        // Fallback to direct Web3Forms endpoint call if API route is unavailable
-      }
-
-      // Attempt 2: If API route didn't succeed but we have NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY or fallback
-      if (!isSuccess && accessKey) {
-        const web3Res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-          body: JSON.stringify({
-            access_key: accessKey,
-            name: fullName,
-            email: formData.email,
-            message: formData.message,
-            subject: `Portfolio Contact: Message from ${fullName}`,
-            from_name: 'Faysal Portfolio Contact Form',
-            replyto: formData.email,
-            to_email: 'faysal.shanto.official@gmail.com',
-          }),
-        });
-
-        const web3Data = await web3Res.json();
-        if (web3Res.ok && web3Data.success) {
-          isSuccess = true;
-        } else if (web3Data.message) {
-          errorMsg = web3Data.message;
-        }
-      }
-
-      if (isSuccess) {
+      if (apiRes.ok && apiData?.success) {
         setStatus('success');
-        setFormData({ firstName: '', lastName: '', email: '', message: '' });
+        setFormData({ firstName: '', lastName: '', email: '', message: '', website: '' });
+        setStartedAt(Date.now());
       } else {
         setStatus('error');
-        setErrorMessage(errorMsg);
+        setErrorMessage(apiData?.message || 'Failed to send message. Please try again.');
       }
-    } catch (err: any) {
-      console.error('Submission error:', err);
+    } catch {
       setStatus('error');
       setErrorMessage('Network error occurred. Please check your connection and try again.');
     }
@@ -141,6 +106,17 @@ export function ContactForm() {
       )}
 
       <form className="space-y-4" onSubmit={handleSubmit}>
+        {/* Honeypot field for bot deterrence */}
+        <input
+          type="text"
+          name="website"
+          value={formData.website}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="firstName" className="block text-xs font-mono text-slate-400 mb-1 tracking-wider uppercase">

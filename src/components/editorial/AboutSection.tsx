@@ -36,12 +36,11 @@ export default function AboutSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
           {/* Left: Existing Professional Portrait */}
-          <ScrollReveal variant="clip" className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-4">
             <div className="relative w-full max-w-[340px] aspect-[4/5] overflow-hidden border hairline bg-[#0b1120]">
               <img
-                src="/profile.jpg"
+                src="/faysal-profile-studio.webp"
                 alt="Faysal Ibne Safir Shanto — Finance Enthusiast, Digital Marketer, Entrepreneur and Student Leader"
-                loading="lazy"
                 className="w-full h-full object-cover object-top"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070b]/85 via-transparent to-transparent" />
@@ -50,7 +49,7 @@ export default function AboutSection() {
                 <span className="text-[#19BFEF]">DHAKA, BD</span>
               </div>
             </div>
-          </ScrollReveal>
+          </div>
 
           {/* Right: Editorial Statement, Biography & Structured Metadata */}
           <ScrollReveal delayMs={100} className="lg:col-span-8 space-y-8">
