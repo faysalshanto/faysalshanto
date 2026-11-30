@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { SITE_IDENTITY } from '@/data/portfolio';
 
 export default function HeroSection() {
@@ -149,7 +149,7 @@ export default function HeroSection() {
     <section
       id="intro"
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col justify-between pt-28 pb-10 px-5 sm:px-8 md:px-12 border-b hairline overflow-hidden [perspective:1200px]"
+      className="relative lg:min-h-[82vh] lg:max-h-[860px] flex flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10 px-5 sm:px-8 md:px-12 border-b hairline overflow-hidden [perspective:1200px]"
     >
       {/* Plane 1: Far Background Establishing Layer */}
       <div
@@ -193,20 +193,12 @@ export default function HeroSection() {
       </div>
 
       {/* Main Typographic Stage + Layered Subject */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto my-auto py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+      <div className="relative z-10 max-w-7xl w-full mx-auto my-auto py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Plane 3: Foreground Typography */}
         <div
           ref={fgLayerRef}
-          className="lg:col-span-7 space-y-5 will-change-transform"
+          className="lg:col-span-7 space-y-4 will-change-transform"
         >
-          <p
-            className={`type-label text-[#19BFEF] uppercase transition-all duration-1000 ease-out ${
-              settled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
-          >
-            {SITE_IDENTITY.descriptor}
-          </p>
-
           <h1
             className={`type-hero uppercase text-[#f5f7fa] transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
               settled
@@ -217,13 +209,18 @@ export default function HeroSection() {
             FAYSAL.
           </h1>
 
-          <p
-            className={`font-mono text-xs sm:text-sm tracking-[0.18em] text-[#94a3b8] uppercase transition-all duration-1000 delay-200 ease-out ${
+          <div
+            className={`space-y-1.5 transition-all duration-1000 delay-150 ease-out ${
               settled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
-            Ibne Safir Shanto
-          </p>
+            <p className="font-mono text-xs sm:text-sm tracking-[0.16em] text-[#f5f7fa]/90 uppercase">
+              Ibne Safir Shanto
+            </p>
+            <p className="type-label text-[#19BFEF] uppercase">
+              {SITE_IDENTITY.descriptor}
+            </p>
+          </div>
 
           <p
             className={`max-w-xl type-body text-[#94a3b8] pt-1 transition-all duration-1000 delay-300 ease-out ${
@@ -232,19 +229,41 @@ export default function HeroSection() {
           >
             {SITE_IDENTITY.heroCopy}
           </p>
+
+          {/* Primary CTA & Secondary Action */}
+          <div
+            className={`flex flex-wrap items-center gap-4 pt-3 transition-all duration-1000 delay-300 ease-out ${
+              settled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+          >
+            <a
+              href="#work"
+              data-cursor="EXPLORE"
+              className="inline-flex items-center gap-2 bg-[#1677FF] hover:bg-[#19BFEF] hover:text-[#05070b] text-[#f5f7fa] font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors"
+            >
+              <span>EXPLORE WORK</span>
+              <ArrowRight size={14} />
+            </a>
+            <a
+              href="#contact"
+              className="editorial-link font-mono text-xs tracking-[0.14em] text-[#94a3b8] hover:text-[#f5f7fa] uppercase px-2 py-2"
+            >
+              GET IN TOUCH
+            </a>
+          </div>
         </div>
 
         {/* Plane 2: Midground Subject Portrait (Integrated Cutout in Dark Navy Scene, No Boxy Card) */}
         <div
           ref={subjectLayerRef}
-          className="lg:col-span-5 flex flex-col items-center lg:items-end gap-3 will-change-transform relative"
+          className="lg:col-span-5 flex flex-col items-center lg:items-end gap-2 will-change-transform relative"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-8 rounded-full bg-[#1677FF]/[0.18] blur-[88px]"
+            className="pointer-events-none absolute -inset-8 rounded-full bg-[#1677FF]/[0.16] blur-[80px]"
           />
           <div
-            className="hero-camera-subject relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] aspect-[717/920] overflow-hidden group"
+            className="hero-camera-subject relative w-full max-w-[250px] sm:max-w-[290px] lg:max-w-[340px] aspect-[717/920] overflow-hidden group"
           >
             <img
               src="/faysal-portrait-cutout.png"
@@ -252,8 +271,8 @@ export default function HeroSection() {
               className="w-full h-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(37,99,235,0.22)] group-hover:scale-[1.02] transition-transform duration-700"
             />
             {/* Seamless Bottom Atmospheric Fade into #05070b */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#05070b] via-[#05070b]/60 to-transparent" />
-            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-[#f5f7fa]/85 uppercase">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#05070b] via-[#05070b]/60 to-transparent" />
+            <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#f5f7fa]/85 uppercase">
               <span>BBA // FINANCE</span>
               <span className="text-[#19BFEF]">BUBT</span>
             </div>

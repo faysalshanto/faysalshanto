@@ -370,9 +370,9 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
         <div className="bg-[#0d1322]/90 backdrop-blur-sm border border-gray-800 p-8 rounded-3xl flex flex-col sm:flex-row items-center gap-6 mt-12 shadow-xl">
           <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-blue-500/50 shadow-[0_0_20px_rgba(37,99,235,0.3)] flex-shrink-0">
             <img
-              src="/faysal.jpg"
+              src="/faysal-profile-studio.webp"
               alt="Faysal Ibne Safir Shanto"
-              className="w-full h-full object-cover object-[center_top]"
+              className="w-full h-full object-cover object-top"
             />
           </div>
           <div className="space-y-2 text-center sm:text-left">

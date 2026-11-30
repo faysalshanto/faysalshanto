@@ -39,7 +39,7 @@ export default function AboutSection() {
           <div className="lg:col-span-4 space-y-4">
             <div className="relative w-full max-w-[340px] aspect-[4/5] overflow-hidden border hairline bg-[#0b1120]">
               <img
-                src="/faysal-profile-studio.webp"
+                src="/images/profile-portrait.jpg"
                 alt="Faysal Ibne Safir Shanto — Finance Enthusiast, Digital Marketer, Entrepreneur and Student Leader"
                 className="w-full h-full object-cover object-top"
               />
