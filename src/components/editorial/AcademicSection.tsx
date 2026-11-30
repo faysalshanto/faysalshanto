@@ -24,9 +24,9 @@ export default function AcademicSection() {
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
               <div className="type-statement uppercase text-[#f5f7fa]">
-                <span className="block">{ACADEMIC_PROFILE.degree}</span>
-                <span className="block text-[#94a3b8]">/</span>
-                <span className="block text-[#19BFEF]">{ACADEMIC_PROFILE.direction}</span>
+                <span>{ACADEMIC_PROFILE.degree}</span>
+                <span className="text-[#94a3b8]"> — </span>
+                <span className="text-[#19BFEF]">{ACADEMIC_PROFILE.direction}</span>
               </div>
               <p className="font-mono text-xs sm:text-sm tracking-[0.12em] text-[#f5f7fa] uppercase">
                 {ACADEMIC_PROFILE.institution}
