@@ -24,7 +24,7 @@ export default function LeadershipSection() {
         <ScrollReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 border hairline bg-[#0b1120] p-5 sm:p-6 items-center">
             <div className="lg:col-span-7 space-y-2">
-              <span className="type-label text-[#38bdf8] uppercase block">
+              <span className="type-label text-[#19BFEF] uppercase block">
                 CAMPUS &amp; COMMUNITY EXECUTION
               </span>
               <h3 className="type-card uppercase text-[#f5f7fa]">
@@ -68,7 +68,7 @@ export default function LeadershipSection() {
                     <h3 className="type-card uppercase text-[#f5f7fa]">
                       {item.org}
                     </h3>
-                    <p className="font-mono text-xs text-[#38bdf8] uppercase">{item.role}</p>
+                    <p className="font-mono text-xs text-[#19BFEF] uppercase">{item.role}</p>
                   </div>
 
                   <div className="lg:col-span-5 space-y-3">
@@ -93,7 +93,7 @@ export default function LeadershipSection() {
                       <Link
                         href={item.caseStudyHref}
                         data-cursor="VIEW"
-                        className="editorial-link font-mono text-[11px] tracking-[0.16em] text-[#38bdf8] uppercase"
+                        className="editorial-link font-mono text-[11px] tracking-[0.16em] text-[#19BFEF] uppercase"
                       >
                         CASE STUDY <ArrowUpRight size={13} />
                       </Link>
@@ -109,7 +109,7 @@ export default function LeadershipSection() {
         <ScrollReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border hairline bg-[#0b1120] p-6 sm:p-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[#38bdf8] uppercase">
+              <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[#19BFEF] uppercase">
                 <span>FEATURED CASE STUDY // BUBTBC</span>
                 <span>27 PRODUCTION ASSETS</span>
               </div>
@@ -137,7 +137,7 @@ export default function LeadershipSection() {
                 <Link
                   href="/voice-of-business"
                   data-cursor="EXPLORE"
-                  className="inline-flex items-center gap-2.5 bg-[#38bdf8] text-[#05070b] font-mono text-xs font-semibold tracking-[0.16em] uppercase px-5 py-3 hover:bg-[#38bdf8] transition-colors"
+                  className="inline-flex items-center gap-2.5 bg-[#19BFEF] text-[#05070b] font-mono text-xs font-semibold tracking-[0.16em] uppercase px-5 py-3 hover:bg-[#19BFEF] transition-colors"
                 >
                   EXPLORE 27 ASSETS <ArrowUpRight size={15} />
                 </Link>
@@ -201,7 +201,7 @@ export default function LeadershipSection() {
                   className="border hairline bg-[#0b1120] p-5 space-y-2 hover:border-white/20 transition-colors"
                 >
                   <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#94a3b8]">
-                    <span className="text-[#38bdf8]">{vol.role.toUpperCase()}</span>
+                    <span className="text-[#19BFEF]">{vol.role.toUpperCase()}</span>
                     <span>{vol.period}</span>
                   </div>
                   <h4 className="font-display text-xl uppercase tracking-tight text-[#f5f7fa]">

@@ -24,7 +24,7 @@ export default function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Back to top"
-      className={`group fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-40 h-10 w-10 rounded-full flex items-center justify-center border hairline bg-[#05070b]/85 backdrop-blur-md text-[#f5f7fa]/85 hover:border-[#38bdf8]/70 hover:text-[#38bdf8] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#38bdf8] transition-all duration-300 cursor-pointer ${
+      className={`group fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-40 h-10 w-10 rounded-full flex items-center justify-center border hairline bg-[#05070b]/85 backdrop-blur-md text-[#f5f7fa]/85 hover:border-[#19BFEF]/70 hover:text-[#19BFEF] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#19BFEF] transition-all duration-300 cursor-pointer ${
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-3 pointer-events-none'

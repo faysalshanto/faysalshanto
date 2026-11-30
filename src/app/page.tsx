@@ -12,6 +12,7 @@ import ProjectsSection from '@/components/editorial/ProjectsSection';
 import CreativeGallerySection from '@/components/editorial/CreativeGallerySection';
 import AchievementsSection from '@/components/editorial/AchievementsSection';
 import SkillsSection from '@/components/editorial/SkillsSection';
+import BlogNewsletterSection from '@/components/editorial/BlogNewsletterSection';
 import ContactSection from '@/components/editorial/ContactSection';
 import FinalFrame from '@/components/editorial/FinalFrame';
 import BackToTop from '@/components/editorial/BackToTop';
@@ -41,6 +42,7 @@ export default function Home() {
         <CreativeGallerySection />
         <AchievementsSection />
         <SkillsSection />
+        <BlogNewsletterSection />
         <ContactSection />
       </main>
 

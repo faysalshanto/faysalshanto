@@ -29,7 +29,7 @@ export default function FinalFrame() {
                 href={soc.href}
                 target="_blank"
                 rel="noreferrer"
-                className="editorial-link font-mono text-xs tracking-[0.16em] text-[#94a3b8] hover:text-[#38bdf8] uppercase transition-colors"
+                className="editorial-link font-mono text-xs tracking-[0.16em] text-[#94a3b8] hover:text-[#19BFEF] uppercase transition-colors"
               >
                 {soc.label} <ArrowUpRight size={13} />
               </a>

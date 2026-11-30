@@ -47,7 +47,7 @@ export default function AboutSection() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070b]/85 via-transparent to-transparent" />
               <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-[#f5f7fa]/90 uppercase">
                 <span>FAYSAL IBNE SAFIR SHANTO</span>
-                <span className="text-[#38bdf8]">DHAKA, BD</span>
+                <span className="text-[#19BFEF]">DHAKA, BD</span>
               </div>
             </div>
           </ScrollReveal>
@@ -57,7 +57,7 @@ export default function AboutSection() {
             <h2 className="type-statement uppercase text-[#f5f7fa]">
               FINANCE-FOCUSED
               <span className="block text-[#94a3b8]">BUSINESS STUDENT</span>
-              <span className="block text-[#38bdf8]">BUILDING IN PUBLIC.</span>
+              <span className="block text-[#19BFEF]">BUILDING IN PUBLIC.</span>
             </h2>
 
             <div className="space-y-4 type-body text-[#cbd5e1] max-w-2xl">
@@ -92,13 +92,13 @@ export default function AboutSection() {
             {/* Dual Metadata Columns */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t hairline">
               <div className="space-y-3">
-                <p className="type-label text-[#38bdf8] uppercase">
+                <p className="type-label text-[#19BFEF] uppercase">
                   ACADEMIC INTERESTS
                 </p>
                 <ul className="space-y-1.5 font-mono text-xs text-[#94a3b8]">
                   {ACADEMIC_INTERESTS.map((item) => (
                     <li key={item} className="flex items-center gap-2">
-                      <span className="h-1 w-1 rounded-full bg-[#38bdf8]" />
+                      <span className="h-1 w-1 rounded-full bg-[#19BFEF]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -106,7 +106,7 @@ export default function AboutSection() {
               </div>
 
               <div className="space-y-3">
-                <p className="type-label text-[#38bdf8] uppercase">
+                <p className="type-label text-[#19BFEF] uppercase">
                   ACTIVE WORK AREAS
                 </p>
                 <ul className="space-y-1.5 font-mono text-xs text-[#94a3b8]">

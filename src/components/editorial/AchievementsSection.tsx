@@ -13,14 +13,14 @@ function CertificateDocument({ large = false }: { large?: boolean }) {
       }`}
     >
       {/* Corner Registration Marks */}
-      <span className="absolute top-3 left-3 h-3 w-3 border-t border-l border-[#38bdf8]/60" />
-      <span className="absolute top-3 right-3 h-3 w-3 border-t border-r border-[#38bdf8]/60" />
-      <span className="absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[#38bdf8]/60" />
-      <span className="absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[#38bdf8]/60" />
+      <span className="absolute top-3 left-3 h-3 w-3 border-t border-l border-[#19BFEF]/60" />
+      <span className="absolute top-3 right-3 h-3 w-3 border-t border-r border-[#19BFEF]/60" />
+      <span className="absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[#19BFEF]/60" />
+      <span className="absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[#19BFEF]/60" />
 
       <div className="space-y-6 sm:space-y-8 text-center max-w-2xl mx-auto">
         <div className="space-y-1.5">
-          <p className="font-mono text-[10px] sm:text-xs tracking-[0.26em] text-[#38bdf8] uppercase">
+          <p className="font-mono text-[10px] sm:text-xs tracking-[0.26em] text-[#19BFEF] uppercase">
             CERTIFICATE OF PARTICIPATION
           </p>
           <p className="font-mono text-xs sm:text-sm tracking-[0.18em] text-[#94a3b8] uppercase">
@@ -39,7 +39,7 @@ function CertificateDocument({ large = false }: { large?: boolean }) {
           >
             {NASA_ACHIEVEMENT.recipient}
           </h4>
-          <p className="font-mono text-xs tracking-[0.22em] text-[#38bdf8] uppercase pt-2">
+          <p className="font-mono text-xs tracking-[0.22em] text-[#19BFEF] uppercase pt-2">
             {NASA_ACHIEVEMENT.title}
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function AchievementsSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center border hairline bg-[#0b1120] p-6 sm:p-10">
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2 font-mono text-[11px] tracking-[0.2em] uppercase">
-                <span className="text-[#38bdf8] block">
+                <span className="text-[#19BFEF] block">
                   NASA SPACE APPS CHALLENGE 2026
                 </span>
                 <span className="text-[#94a3b8] block">NOVEMBER 14–15, 2026</span>
@@ -108,7 +108,7 @@ export default function AchievementsSection() {
 
               <h3 className="type-statement uppercase text-[#f5f7fa]">
                 GALACTIC
-                <span className="block text-[#38bdf8]">TEAM MEMBER</span>
+                <span className="block text-[#19BFEF]">TEAM MEMBER</span>
               </h3>
 
               <p className="type-body text-[#94a3b8]">
@@ -119,7 +119,7 @@ export default function AchievementsSection() {
                 type="button"
                 onClick={() => setCertOpen(true)}
                 data-cursor="VIEW"
-                className="inline-flex items-center gap-2.5 bg-[#38bdf8] text-[#05070b] font-mono text-xs font-semibold tracking-[0.18em] uppercase px-5 py-3.5 hover:bg-[#38bdf8] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 bg-[#19BFEF] text-[#05070b] font-mono text-xs font-semibold tracking-[0.18em] uppercase px-5 py-3.5 hover:bg-[#19BFEF] transition-colors cursor-pointer"
               >
                 <Maximize2 size={14} />
                 VIEW CERTIFICATE
@@ -147,10 +147,10 @@ export default function AchievementsSection() {
           {ACHIEVEMENTS.map((ach) => (
             <div
               key={ach.id}
-              className="border hairline bg-[#0b1120] p-6 space-y-4 hover:border-[#38bdf8]/40 transition-colors"
+              className="border hairline bg-[#0b1120] p-6 space-y-4 hover:border-[#19BFEF]/40 transition-colors"
             >
               <div className="flex items-center justify-between">
-                <Award size={18} className="text-[#38bdf8]" />
+                <Award size={18} className="text-[#19BFEF]" />
                 <span className="font-mono text-[10px] tracking-[0.18em] text-[#94a3b8]">
                   {ach.period}
                 </span>
@@ -159,7 +159,7 @@ export default function AchievementsSection() {
                 <h4 className="type-card uppercase text-[#f5f7fa]">
                   {ach.title}
                 </h4>
-                <p className="font-mono text-[11px] text-[#38bdf8] uppercase">{ach.org}</p>
+                <p className="font-mono text-[11px] text-[#19BFEF] uppercase">{ach.org}</p>
               </div>
               <p className="text-sm text-[#94a3b8] leading-relaxed">{ach.note}</p>
             </div>
@@ -186,7 +186,7 @@ export default function AchievementsSection() {
                 type="button"
                 onClick={() => setCertOpen(false)}
                 aria-label="Close certificate viewer"
-                className="inline-flex items-center gap-2 border hairline px-3.5 py-1.5 text-[#f5f7fa] hover:border-[#38bdf8] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 border hairline px-3.5 py-1.5 text-[#f5f7fa] hover:border-[#19BFEF] transition-colors cursor-pointer"
               >
                 CLOSE <X size={14} />
               </button>

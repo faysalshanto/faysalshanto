@@ -52,7 +52,7 @@ export default function ManifestoSection() {
     >
       <div className="max-w-7xl mx-auto space-y-10">
         <div className="flex items-center justify-between type-label text-[#94a3b8] uppercase">
-          <span className="text-[#38bdf8]">MANIFESTO // 2026</span>
+          <span className="text-[#19BFEF]">MANIFESTO // 2026</span>
           <span>FINANCE × BUSINESS × STRATEGY</span>
         </div>
 
@@ -77,7 +77,7 @@ export default function ManifestoSection() {
                       className={`transition-all duration-500 ${
                         active
                           ? isAccentLine && lineIdx === 5
-                            ? 'text-[#38bdf8] opacity-100 translate-y-0'
+                            ? 'text-[#19BFEF] opacity-100 translate-y-0'
                             : 'opacity-100 translate-y-0'
                           : 'opacity-20 translate-y-2'
                       }`}

@@ -13,7 +13,7 @@ export default function SkillsSection() {
         <ScrollReveal>
           <div className="flex flex-wrap items-end justify-between gap-6 border-b hairline pb-6">
             <div className="space-y-2">
-              <span className="font-mono text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase block">
+              <span className="font-mono text-[11px] tracking-[0.22em] text-[#19BFEF] uppercase block">
                 CAPABILITY MATRIX
               </span>
               <h2 className="type-section uppercase text-[#f5f7fa]">
@@ -47,7 +47,7 @@ export default function SkillsSection() {
                     </span>
                     <span
                       className={`type-card uppercase transition-colors ${
-                        isSelected ? 'text-[#38bdf8]' : 'text-[#f5f7fa]'
+                        isSelected ? 'text-[#19BFEF]' : 'text-[#f5f7fa]'
                       }`}
                     >
                       {cat.label}
@@ -66,7 +66,7 @@ export default function SkillsSection() {
             {SKILL_MATRIX.filter((c) => c.id === activeCat).map((cat) => (
               <div key={cat.id} className="space-y-6">
                 <div className="flex items-center justify-between border-b hairline pb-4 font-mono text-[11px] tracking-[0.18em] uppercase">
-                  <span className="text-[#38bdf8]">{cat.label}</span>
+                  <span className="text-[#19BFEF]">{cat.label}</span>
                   <span className="text-[#94a3b8]">{cat.code}</span>
                 </div>
 

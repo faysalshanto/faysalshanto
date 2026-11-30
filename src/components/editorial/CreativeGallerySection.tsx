@@ -31,7 +31,7 @@ export default function CreativeGallerySection() {
         <ScrollReveal>
           <div className="flex flex-wrap items-end justify-between gap-6 border-b hairline pb-6">
             <div className="space-y-2">
-              <span className="font-mono text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase block">
+              <span className="font-mono text-[11px] tracking-[0.22em] text-[#19BFEF] uppercase block">
                 CREATIVE DIRECTION & DESIGN ARCHIVE
               </span>
               <h2 className="type-section uppercase text-[#f5f7fa]">
@@ -41,7 +41,7 @@ export default function CreativeGallerySection() {
 
             <Link
               href="/gallery"
-              className="editorial-link font-mono text-xs tracking-[0.16em] text-[#38bdf8] uppercase"
+              className="editorial-link font-mono text-xs tracking-[0.16em] text-[#19BFEF] uppercase"
             >
               FULL GALLERY ARCHIVE <ArrowUpRight size={14} />
             </Link>
@@ -57,7 +57,7 @@ export default function CreativeGallerySection() {
               onClick={() => setActiveCategory(cat)}
               className={`font-mono text-[10px] tracking-[0.18em] uppercase px-3.5 py-1.5 border transition-colors cursor-pointer ${
                 activeCategory === cat
-                  ? 'border-[#38bdf8] bg-[#38bdf8]/10 text-[#38bdf8]'
+                  ? 'border-[#19BFEF] bg-[#19BFEF]/10 text-[#19BFEF]'
                   : 'hairline text-[#94a3b8] hover:text-[#f5f7fa]'
               }`}
             >
@@ -93,7 +93,7 @@ export default function CreativeGallerySection() {
               <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-[#94a3b8] uppercase">
-                    <span className="text-[#38bdf8]">{item.org}</span>
+                    <span className="text-[#19BFEF]">{item.org}</span>
                     <span>{item.category}</span>
                   </div>
                   <h3 className="type-card uppercase text-[#f5f7fa] line-clamp-2 min-h-[2.3em]">
@@ -107,7 +107,7 @@ export default function CreativeGallerySection() {
                 <div className="pt-3 border-t hairline flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#94a3b8] uppercase">
                   <span>{item.role}</span>
                   {item.href && (
-                    <Link href={item.href} className="text-[#38bdf8] hover:underline">
+                    <Link href={item.href} className="text-[#19BFEF] hover:underline">
                       OPEN ↗
                     </Link>
                   )}

@@ -30,7 +30,7 @@ export default function VenturesSection() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070b]/75 via-transparent to-transparent" />
             </div>
             <div className="lg:col-span-7 space-y-2">
-              <span className="type-label text-[#38bdf8] uppercase block">
+              <span className="type-label text-[#19BFEF] uppercase block">
                 ENTREPRENEURSHIP × EXECUTION
               </span>
               <h3 className="type-card uppercase text-[#f5f7fa]">
@@ -52,20 +52,20 @@ export default function VenturesSection() {
                 <div className="flex flex-wrap items-start justify-between gap-6 border-b hairline pb-6">
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase">
-                      <span className="text-[#38bdf8]">VENTURE {venture.index}</span>
+                      <span className="text-[#19BFEF]">VENTURE {venture.index}</span>
                       <span className="text-[#94a3b8]">{'//'}</span>
                       <span className="text-[#94a3b8]">{venture.status}</span>
                     </div>
                     <h3 className="type-section uppercase text-[#f5f7fa]">
                       {venture.name}
                       {venture.shortName && (
-                        <span className="text-[#38bdf8] ml-3 text-xl sm:text-2xl">
+                        <span className="text-[#19BFEF] ml-3 text-xl sm:text-2xl">
                           ({venture.shortName})
                         </span>
                       )}
                     </h3>
                     {venture.tagline && (
-                      <p className="font-mono text-xs sm:text-sm tracking-[0.16em] text-[#38bdf8] uppercase pt-1">
+                      <p className="font-mono text-xs sm:text-sm tracking-[0.16em] text-[#19BFEF] uppercase pt-1">
                         “{venture.tagline}”
                       </p>
                     )}
@@ -107,7 +107,7 @@ export default function VenturesSection() {
                         target="_blank"
                         rel="noreferrer"
                         data-cursor="OPEN"
-                        className="inline-flex items-center gap-2 border hairline hover:border-[#38bdf8] px-5 py-3 font-mono text-xs tracking-[0.16em] text-[#f5f7fa] hover:text-[#38bdf8] transition-colors uppercase"
+                        className="inline-flex items-center gap-2 border hairline hover:border-[#19BFEF] px-5 py-3 font-mono text-xs tracking-[0.16em] text-[#f5f7fa] hover:text-[#19BFEF] transition-colors uppercase"
                       >
                         {link.label} <ArrowUpRight size={14} />
                       </a>

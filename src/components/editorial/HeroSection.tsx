@@ -168,8 +168,8 @@ export default function HeroSection() {
             }}
           />
           {/* Subtle Atmospheric Navy/Blue Light Sweep */}
-          <div className="hero-ambient-sweep absolute -top-24 right-[8%] h-[460px] w-[460px] rounded-full bg-[#2563eb]/[0.12] blur-[150px]" />
-          <div className="absolute bottom-[-10%] left-[12%] h-[360px] w-[360px] rounded-full bg-[#38bdf8]/[0.06] blur-[140px]" />
+          <div className="hero-ambient-sweep absolute -top-24 right-[8%] h-[460px] w-[460px] rounded-full bg-[#1677FF]/[0.12] blur-[150px]" />
+          <div className="absolute bottom-[-10%] left-[12%] h-[360px] w-[360px] rounded-full bg-[#19BFEF]/[0.06] blur-[140px]" />
         </div>
       </div>
 
@@ -182,7 +182,7 @@ export default function HeroSection() {
 
       {/* Top Metadata Bar */}
       <div className="relative z-10 max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 border-b hairline pb-4">
-        <span className="type-label text-[#38bdf8] uppercase">
+        <span className="type-label text-[#19BFEF] uppercase">
           / 01 — INTRO
         </span>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 type-label text-[#94a3b8] uppercase">
@@ -200,7 +200,7 @@ export default function HeroSection() {
           className="lg:col-span-7 space-y-5 will-change-transform"
         >
           <p
-            className={`type-label text-[#38bdf8] uppercase transition-all duration-1000 ease-out ${
+            className={`type-label text-[#19BFEF] uppercase transition-all duration-1000 ease-out ${
               settled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
@@ -241,7 +241,7 @@ export default function HeroSection() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-8 rounded-full bg-[#2563eb]/[0.18] blur-[88px]"
+            className="pointer-events-none absolute -inset-8 rounded-full bg-[#1677FF]/[0.18] blur-[88px]"
           />
           <div
             className="hero-camera-subject relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] aspect-[717/920] overflow-hidden group"
@@ -255,7 +255,7 @@ export default function HeroSection() {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#05070b] via-[#05070b]/60 to-transparent" />
             <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-[#f5f7fa]/85 uppercase">
               <span>BBA // FINANCE</span>
-              <span className="text-[#38bdf8]">BUBT</span>
+              <span className="text-[#19BFEF]">BUBT</span>
             </div>
           </div>
 
@@ -274,7 +274,7 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-7xl w-full mx-auto flex items-center justify-between border-t hairline pt-4">
         <a
           href="#manifesto"
-          className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.2em] text-[#94a3b8] hover:text-[#38bdf8] transition-colors uppercase"
+          className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.2em] text-[#94a3b8] hover:text-[#19BFEF] transition-colors uppercase"
         >
           <ArrowDown size={14} className="animate-bounce" />
           <span>SCROLL TO EXPLORE</span>

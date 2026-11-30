@@ -52,7 +52,9 @@ export interface ProjectItem {
   year: string;
   role: string;
   description: string;
-  previewImage: string;
+  previewImage?: string;
+  brandMark?: string;
+  domainLabel?: string;
   href?: string;
   external?: boolean;
   actionLabel: 'VIEW' | 'EXPLORE' | 'OPEN';
@@ -430,7 +432,7 @@ export const PROJECTS: ProjectItem[] = [
     previewImage: '/maglyn-new-cover.png',
     href: 'https://www.facebook.com/maglyn.official/',
     external: true,
-    actionLabel: 'EXPLORE',
+    actionLabel: 'OPEN',
   },
   {
     number: '02',
@@ -440,7 +442,8 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     role: 'Chief Marketing Officer',
     description: 'Full-scope creative and digital growth studio across branding, creative production, websites, and growth.',
-    previewImage: '/voice-of-business/VOB - Content.png',
+    brandMark: 'ZYVORA CREATIVE',
+    domainLabel: 'zyvoracreative.com',
     href: 'https://zyvoracreative.com',
     external: true,
     actionLabel: 'OPEN',
@@ -453,7 +456,8 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     role: 'Founder',
     description: 'Independent educational resource helping students discover scholarships and navigate official application pathways.',
-    previewImage: '/voice-of-business/VOB - Invitation Card.png',
+    brandMark: 'SAWS',
+    domainLabel: 'saws-bd.vercel.app',
     href: 'https://saws-bd.vercel.app',
     external: true,
     actionLabel: 'OPEN',
@@ -479,7 +483,8 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026–27',
     role: 'Associate Director of Marketing & Communication Wing',
     description: 'Campaign strategy, creative direction, and digital communication for social entrepreneurship at BUBT.',
-    previewImage: '/voice-of-business/VOB - Panel Discussion Banner.png',
+    brandMark: 'EF HULT PRIZE',
+    domainLabel: 'BUBT • 2026–27 CYCLE',
     href: '/eca/hult-prize-bubt',
     external: false,
     actionLabel: 'EXPLORE',
@@ -492,7 +497,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2025–26',
     role: 'Visual Strategist & Designer',
     description: 'Curated archive of personalized print editions, stage graphics, and organizational visual systems.',
-    previewImage: '/maglyn-cover-puspo.png',
+    previewImage: '/maglyn-1.jpg',
     href: '/gallery',
     external: false,
     actionLabel: 'VIEW',

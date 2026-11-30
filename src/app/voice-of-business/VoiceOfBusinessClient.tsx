@@ -96,7 +96,7 @@ export default function VoiceOfBusinessClient() {
         >
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#94a3b8] hover:text-[#38bdf8] transition-colors uppercase"
+            className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#94a3b8] hover:text-[#19BFEF] transition-colors uppercase"
           >
             <ArrowLeft size={14} />
             <span>BACK TO PORTFOLIO</span>
@@ -108,7 +108,7 @@ export default function VoiceOfBusinessClient() {
 
           <Link
             href="/#contact"
-            className="font-mono text-[11px] tracking-[0.14em] text-[#f5f7fa] hover:text-[#38bdf8] transition-colors uppercase"
+            className="font-mono text-[11px] tracking-[0.14em] text-[#f5f7fa] hover:text-[#19BFEF] transition-colors uppercase"
           >
             CONTACT ↗
           </Link>
@@ -119,7 +119,7 @@ export default function VoiceOfBusinessClient() {
         {/* 01 — HERO */}
         <section className="space-y-8 border-b hairline pb-14">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
-            <span className="type-label text-[#38bdf8] uppercase">01 — HERO // CASE STUDY</span>
+            <span className="type-label text-[#19BFEF] uppercase">01 — HERO // CASE STUDY</span>
             <span className="type-label text-[#94a3b8] uppercase">
               BUBT BUSINESS CLUB • 27 PRODUCTION ASSETS
             </span>
@@ -127,13 +127,13 @@ export default function VoiceOfBusinessClient() {
 
           <h1 className="type-statement uppercase text-[#f5f7fa] max-w-4xl">
             VOICE OF BUSINESS —{' '}
-            <span className="text-[#38bdf8]">COMPLETE VISUAL IDENTITY</span> &amp; CAMPAIGN DESIGN
+            <span className="text-[#19BFEF]">COMPLETE VISUAL IDENTITY</span> &amp; CAMPAIGN DESIGN
           </h1>
 
           <p className="type-body text-[#94a3b8] max-w-3xl">
             Spearheaded by <span className="text-[#f5f7fa]">Faysal Ibne Safir Shanto</span> as{' '}
-            <span className="text-[#38bdf8]">Media &amp; Publication Secretary</span>, serving as{' '}
-            <span className="text-[#38bdf8]">Lead Visual Strategist &amp; Brand Identity Designer</span>.
+            <span className="text-[#19BFEF]">Media &amp; Publication Secretary</span>, serving as{' '}
+            <span className="text-[#19BFEF]">Lead Visual Strategist &amp; Brand Identity Designer</span>.
             Directed the complete end-to-end visual identity, stage branding, digital promotional
             campaigns, and high-format print collaterals for BUBT Business Club’s signature
             intra-university public speaking and corporate communication competition.
@@ -143,7 +143,7 @@ export default function VoiceOfBusinessClient() {
         {/* 02 — PROJECT OVERVIEW & 03 — ROLE & RESPONSIBILITY */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b hairline pb-16">
           <div className="lg:col-span-6 border hairline bg-[#0b1120] p-6 sm:p-8 space-y-4">
-            <span className="type-label text-[#38bdf8] uppercase block">
+            <span className="type-label text-[#19BFEF] uppercase block">
               02 — PROJECT OVERVIEW
             </span>
             <h2 className="type-card uppercase text-[#f5f7fa]">
@@ -158,13 +158,13 @@ export default function VoiceOfBusinessClient() {
           </div>
 
           <div className="lg:col-span-6 border hairline bg-[#0b1120] p-6 sm:p-8 space-y-4">
-            <span className="type-label text-[#38bdf8] uppercase block">
+            <span className="type-label text-[#19BFEF] uppercase block">
               03 — ROLE &amp; RESPONSIBILITY
             </span>
             <h2 className="type-card uppercase text-[#f5f7fa]">
               Media &amp; Publication Secretary
             </h2>
-            <p className="font-mono text-xs text-[#38bdf8] uppercase">
+            <p className="font-mono text-xs text-[#19BFEF] uppercase">
               Lead Visual Strategist &amp; Brand Identity Designer
             </p>
             <p className="type-body text-[#94a3b8]">
@@ -178,7 +178,7 @@ export default function VoiceOfBusinessClient() {
         {/* 04 — CREATIVE SCOPE */}
         <section className="space-y-8 border-b hairline pb-16">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
-            <span className="type-label text-[#38bdf8] uppercase">04 — CREATIVE SCOPE</span>
+            <span className="type-label text-[#19BFEF] uppercase">04 — CREATIVE SCOPE</span>
             <span className="type-label text-[#94a3b8] uppercase">
               END-TO-END VISUAL IDENTITY SYSTEM
             </span>
@@ -218,7 +218,7 @@ export default function VoiceOfBusinessClient() {
         <section className="space-y-8 border-b hairline pb-16">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b hairline pb-4">
             <div className="space-y-2">
-              <span className="type-label text-[#38bdf8] uppercase block">
+              <span className="type-label text-[#19BFEF] uppercase block">
                 05 — PRODUCTION ASSETS
               </span>
               <h2 className="type-section uppercase text-[#f5f7fa]">
@@ -237,7 +237,7 @@ export default function VoiceOfBusinessClient() {
                     onClick={() => setSelectedFilter(cat)}
                     className={`font-mono text-[11px] tracking-[0.12em] uppercase px-3.5 py-2 border transition-colors cursor-pointer ${
                       active
-                        ? 'border-[#38bdf8] bg-[#2563eb]/20 text-[#f5f7fa]'
+                        ? 'border-[#19BFEF] bg-[#1677FF]/20 text-[#f5f7fa]'
                         : 'hairline text-[#94a3b8] hover:text-[#f5f7fa]'
                     }`}
                   >
@@ -252,7 +252,7 @@ export default function VoiceOfBusinessClient() {
             {filteredItems.map((item, idx) => (
               <article
                 key={item.id}
-                className="group border hairline bg-[#0b1120] flex flex-col justify-between h-full overflow-hidden hover:border-[#38bdf8]/50 transition-colors"
+                className="group border hairline bg-[#0b1120] flex flex-col justify-between h-full overflow-hidden hover:border-[#19BFEF]/50 transition-colors"
               >
                 <button
                   type="button"
@@ -272,7 +272,7 @@ export default function VoiceOfBusinessClient() {
                 <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.14em] uppercase">
-                      <span className="text-[#38bdf8] truncate">{item.category}</span>
+                      <span className="text-[#19BFEF] truncate">{item.category}</span>
                       <span className="text-[#94a3b8] shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
@@ -297,7 +297,7 @@ export default function VoiceOfBusinessClient() {
         {/* 06 — SELECTED HIGHLIGHTS */}
         <section className="space-y-8 border-b hairline pb-16">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
-            <span className="type-label text-[#38bdf8] uppercase">06 — SELECTED HIGHLIGHTS</span>
+            <span className="type-label text-[#19BFEF] uppercase">06 — SELECTED HIGHLIGHTS</span>
             <span className="type-label text-[#94a3b8] uppercase">CORE IDENTITY ANCHORS</span>
           </div>
 
@@ -325,21 +325,21 @@ export default function VoiceOfBusinessClient() {
         {/* 07 — OUTCOME / IMPACT */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-5 border-b hairline pb-16">
           <div className="border hairline bg-[#0b1120] p-6 space-y-2">
-            <span className="type-label text-[#38bdf8] uppercase">07 — OUTCOME // DELIVERABLES</span>
+            <span className="type-label text-[#19BFEF] uppercase">07 — OUTCOME // DELIVERABLES</span>
             <p className="type-statement text-[#f5f7fa]">27</p>
             <p className="text-sm text-[#94a3b8]">
               Production creatives delivered across print, stage, digital, and award formats.
             </p>
           </div>
           <div className="border hairline bg-[#0b1120] p-6 space-y-2">
-            <span className="type-label text-[#38bdf8] uppercase">SYSTEM CONSISTENCY</span>
+            <span className="type-label text-[#19BFEF] uppercase">SYSTEM CONSISTENCY</span>
             <p className="type-card uppercase text-[#f5f7fa]">Unified Brand Language</p>
             <p className="text-sm text-[#94a3b8]">
               Seamless visual continuity from announcement posters to Grand Finale stage screens.
             </p>
           </div>
           <div className="border hairline bg-[#0b1120] p-6 space-y-2">
-            <span className="type-label text-[#38bdf8] uppercase">CAMPUS REACH</span>
+            <span className="type-label text-[#19BFEF] uppercase">CAMPUS REACH</span>
             <p className="type-card uppercase text-[#f5f7fa]">University-Wide Engagement</p>
             <p className="text-sm text-[#94a3b8]">
               Supported participant recruitment, grooming workshops, competitive rounds, and finale.
@@ -350,7 +350,7 @@ export default function VoiceOfBusinessClient() {
         {/* 08 — FINAL CTA */}
         <section className="border hairline bg-[#0b1120] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <span className="type-label text-[#38bdf8] uppercase block">08 — FINAL CTA</span>
+            <span className="type-label text-[#19BFEF] uppercase block">08 — FINAL CTA</span>
             <h2 className="type-section uppercase text-[#f5f7fa]">
               EXPLORE MORE WORK OR START A CONVERSATION.
             </h2>
@@ -364,13 +364,13 @@ export default function VoiceOfBusinessClient() {
             <Link
               href="/#contact"
               data-cursor="OPEN"
-              className="inline-flex items-center gap-2 bg-[#2563eb] hover:bg-[#38bdf8] hover:text-[#05070b] text-[#f5f7fa] font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors"
+              className="inline-flex items-center gap-2 bg-[#1677FF] hover:bg-[#19BFEF] hover:text-[#05070b] text-[#f5f7fa] font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors"
             >
               GET IN TOUCH <ArrowUpRight size={14} />
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 border hairline hover:border-[#38bdf8] text-[#f5f7fa] font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors"
+              className="inline-flex items-center gap-2 border hairline hover:border-[#19BFEF] text-[#f5f7fa] font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors"
             >
               MAIN PORTFOLIO
             </Link>
@@ -410,7 +410,7 @@ export default function VoiceOfBusinessClient() {
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between gap-4">
-            <span className="font-mono text-xs tracking-[0.16em] text-[#38bdf8] uppercase">
+            <span className="font-mono text-xs tracking-[0.16em] text-[#19BFEF] uppercase">
               {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
               {String(filteredItems.length).padStart(2, '0')}
             </span>
@@ -418,7 +418,7 @@ export default function VoiceOfBusinessClient() {
               type="button"
               onClick={closeLightbox}
               aria-label="Close lightbox"
-              className="inline-flex items-center gap-2 border hairline px-3.5 py-1.5 font-mono text-xs tracking-[0.14em] text-[#f5f7fa] hover:border-[#38bdf8] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 border hairline px-3.5 py-1.5 font-mono text-xs tracking-[0.14em] text-[#f5f7fa] hover:border-[#19BFEF] transition-colors cursor-pointer"
             >
               CLOSE <X size={14} />
             </button>
@@ -434,7 +434,7 @@ export default function VoiceOfBusinessClient() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous asset"
-                className="hidden sm:flex absolute left-0 md:left-4 p-3 rounded-full border hairline bg-[#0b1120]/90 text-[#f5f7fa] hover:border-[#38bdf8] transition-colors cursor-pointer"
+                className="hidden sm:flex absolute left-0 md:left-4 p-3 rounded-full border hairline bg-[#0b1120]/90 text-[#f5f7fa] hover:border-[#19BFEF] transition-colors cursor-pointer"
               >
                 <ChevronLeft size={20} />
               </button>
@@ -451,7 +451,7 @@ export default function VoiceOfBusinessClient() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next asset"
-                className="hidden sm:flex absolute right-0 md:right-4 p-3 rounded-full border hairline bg-[#0b1120]/90 text-[#f5f7fa] hover:border-[#38bdf8] transition-colors cursor-pointer"
+                className="hidden sm:flex absolute right-0 md:right-4 p-3 rounded-full border hairline bg-[#0b1120]/90 text-[#f5f7fa] hover:border-[#19BFEF] transition-colors cursor-pointer"
               >
                 <ChevronRight size={20} />
               </button>

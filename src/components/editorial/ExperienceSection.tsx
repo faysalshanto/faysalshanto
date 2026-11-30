@@ -40,7 +40,7 @@ export default function ExperienceSection() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070b]/75 via-transparent to-transparent" />
             </div>
             <div className="lg:col-span-7 space-y-2">
-              <span className="type-label text-[#38bdf8] uppercase block">
+              <span className="type-label text-[#19BFEF] uppercase block">
                 FINANCE × BUSINESS × GROWTH
               </span>
               <h3 className="type-card uppercase text-[#f5f7fa]">
@@ -64,7 +64,7 @@ export default function ExperienceSection() {
                 onClick={() => setFilter(tab)}
                 className={`font-mono text-[11px] tracking-[0.18em] uppercase px-4 py-2 border transition-colors cursor-pointer ${
                   filter === tab
-                    ? 'border-[#38bdf8] bg-[#38bdf8]/10 text-[#38bdf8]'
+                    ? 'border-[#19BFEF] bg-[#19BFEF]/10 text-[#19BFEF]'
                     : 'hairline text-[#94a3b8] hover:text-[#f5f7fa]'
                 }`}
               >
@@ -96,11 +96,11 @@ export default function ExperienceSection() {
                   className="w-full text-left py-6 sm:py-7 px-2 sm:px-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center cursor-pointer"
                 >
                   <div className="md:col-span-2 flex items-center gap-3">
-                    <span className="font-mono text-xs text-[#38bdf8]">{exp.order}</span>
+                    <span className="font-mono text-xs text-[#19BFEF]">{exp.order}</span>
                     <span
                       className={`font-mono text-[10px] tracking-[0.16em] px-2 py-0.5 border uppercase ${
                         exp.status === 'CURRENT'
-                          ? 'border-[#38bdf8]/40 text-[#38bdf8]'
+                          ? 'border-[#19BFEF]/40 text-[#19BFEF]'
                           : 'border-[#f97316]/40 text-[#f97316]'
                       }`}
                     >
@@ -121,7 +121,7 @@ export default function ExperienceSection() {
 
                   <div className="md:col-span-2 flex md:justify-end items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#f5f7fa] uppercase">
                     <span>{isExpanded ? 'CLOSE' : 'EXPLORE'}</span>
-                    <span className="text-[#38bdf8]">{isExpanded ? '−' : '+'}</span>
+                    <span className="text-[#19BFEF]">{isExpanded ? '−' : '+'}</span>
                   </div>
                 </button>
 
@@ -149,7 +149,7 @@ export default function ExperienceSection() {
                           target="_blank"
                           rel="noreferrer"
                           data-cursor="OPEN"
-                          className="editorial-link font-mono text-xs tracking-[0.16em] text-[#38bdf8] uppercase"
+                          className="editorial-link font-mono text-xs tracking-[0.16em] text-[#19BFEF] uppercase"
                         >
                           VISIT PLATFORM <ArrowUpRight size={14} />
                         </a>
@@ -166,7 +166,7 @@ export default function ExperienceSection() {
         <ScrollReveal className="pt-8">
           <div className="border hairline bg-[#0b1120] p-6 sm:p-10 space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline pb-4">
-              <span className="font-mono text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase">
+              <span className="font-mono text-[11px] tracking-[0.22em] text-[#19BFEF] uppercase">
                 LEADERSHIP PROGRESSION // HULT PRIZE AT BUBT
               </span>
               <span className="font-mono text-[11px] tracking-[0.18em] text-[#94a3b8] uppercase">
@@ -196,23 +196,23 @@ export default function ExperienceSection() {
 
               {/* Progression Connector */}
               <div className="lg:col-span-1 flex items-center justify-center py-2">
-                <div className="flex lg:flex-col items-center gap-2 text-[#38bdf8]">
+                <div className="flex lg:flex-col items-center gap-2 text-[#19BFEF]">
                   <span className="font-mono text-[10px] tracking-[0.16em] uppercase">NEXT</span>
                   <ArrowDown size={20} className="lg:rotate-[-90deg]" />
                 </div>
               </div>
 
               {/* Step 2: 2026-27 Associate Director */}
-              <div className="lg:col-span-5 border border-[#38bdf8]/40 bg-[#05070b] p-6 space-y-4">
+              <div className="lg:col-span-5 border border-[#19BFEF]/40 bg-[#05070b] p-6 space-y-4">
                 <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.14em]">
-                  <span className="text-[#38bdf8]">{HULT_PROGRESSION.current.status}</span>
+                  <span className="text-[#19BFEF]">{HULT_PROGRESSION.current.status}</span>
                   <span className="text-[#f5f7fa]">{HULT_PROGRESSION.current.cycle}</span>
                 </div>
                 <div>
                   <h3 className="type-card uppercase text-[#f5f7fa]">
                     {HULT_PROGRESSION.current.role}
                   </h3>
-                  <p className="font-mono text-xs text-[#38bdf8] uppercase mt-1.5">
+                  <p className="font-mono text-xs text-[#19BFEF] uppercase mt-1.5">
                     {HULT_PROGRESSION.current.org}
                   </p>
                 </div>

@@ -74,7 +74,7 @@ export default function Newsletter() {
         setStatus('error');
         setErrorMessage(errorMsg);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Subscription error:', err);
       setStatus('error');
       setErrorMessage('Network connection error. Please check your internet and try again.');
@@ -88,73 +88,71 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="relative z-10 py-16 px-4 bg-transparent border-t border-gray-800/40">
-      <div className="max-w-3xl mx-auto text-center bg-[#060913]/60 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-white/10 shadow-[0_0_30px_rgba(37,99,235,0.15)] relative z-10">
-        
+    <section className="relative z-10 py-16 px-5 sm:px-8 border-t hairline bg-[#05070b]">
+      <div className="max-w-5xl mx-auto border hairline bg-[#0b1120] p-6 sm:p-10 md:p-12">
         {status === 'success' ? (
-          <div className="space-y-5 animate-in fade-in zoom-in duration-300">
-            <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-              <CheckCircle2 size={36} />
+          <div role="status" className="space-y-4 text-center max-w-md mx-auto">
+            <div className="w-12 h-12 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto">
+              <CheckCircle2 size={22} />
             </div>
-            <div className="space-y-2">
-              <h3 className="text-2xl md:text-3xl font-bold text-white">You&apos;re Subscribed! 🎉</h3>
-              <p className="text-gray-300 text-sm md:text-base max-w-md mx-auto leading-relaxed">
-                Thank you for subscribing! Your email <span className="text-emerald-400 font-medium">({email})</span> has been saved. You will get my latest articles and project updates straight to your inbox.
-              </p>
-            </div>
+            <h3 className="type-card uppercase text-[#f5f7fa]">You&apos;re on the list.</h3>
+            <p className="type-body text-[#94a3b8]">
+              See you in your inbox ({email}).
+            </p>
             <button
+              type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition shadow-md cursor-pointer mt-2"
+              className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-[#38bdf8] hover:underline uppercase cursor-pointer"
             >
-              <RefreshCw size={14} /> Subscribe Another Email
+              <RefreshCw size={13} /> Subscribe another email
             </button>
           </div>
         ) : (
-          <>
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Subscribe to My Newsletter</h3>
-            <p className="text-gray-300 mb-6 text-sm md:text-base leading-relaxed max-w-xl mx-auto">
-              Get the latest articles, tech insights, and project updates directly in your inbox. No spam, unsubscribe anytime.
-            </p>
-
-            {status === 'error' && errorMessage && (
-              <div className="mb-6 max-w-md mx-auto flex items-center gap-3 p-3.5 bg-red-950/60 border border-red-500/40 rounded-xl text-red-300 text-xs text-left animate-in fade-in duration-200">
-                <AlertCircle size={18} className="text-red-400 shrink-0" />
-                <span>{errorMessage}</span>
-              </div>
-            )}
-
-            <form
-              onSubmit={handleSubmit}
-              className="flex flex-col sm:flex-row gap-3 justify-center items-center relative z-20 max-w-md mx-auto"
-            >
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={status === 'loading'}
-                required
-                className="w-full px-4 py-3 rounded-xl bg-gray-950/70 backdrop-blur-sm border border-gray-700/70 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 disabled:opacity-50 text-sm transition"
-              />
-              <button
-                type="submit"
-                disabled={status === 'loading'}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800/60 text-white font-bold transition-all shadow-lg shadow-blue-600/30 cursor-pointer disabled:cursor-not-allowed text-sm flex items-center justify-center gap-2 shrink-0"
-              >
-                {status === 'loading' ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin text-blue-200" />
-                    <span>Subscribing...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Subscribe</span>
-                    <Send size={15} />
-                  </>
-                )}
-              </button>
-            </form>
-          </>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-2">
+              <span className="type-label text-[#38bdf8] uppercase block">NEWSLETTER</span>
+              <h3 className="type-section uppercase text-[#f5f7fa]">Notes worth opening.</h3>
+              <p className="type-body text-[#94a3b8]">
+                Occasional notes on finance, business, digital growth, entrepreneurship and things I&apos;m building.
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              {status === 'error' && errorMessage && (
+                <div className="mb-4 flex items-center gap-2.5 p-3 border border-red-500/40 bg-red-950/40 text-red-300 text-xs">
+                  <AlertCircle size={15} className="shrink-0" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+              <form onSubmit={handleSubmit} className="space-y-2.5">
+                <label htmlFor="subpage-newsletter-email" className="sr-only">
+                  Email address
+                </label>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    id="subpage-newsletter-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@domain.com"
+                    disabled={status === 'loading'}
+                    className="flex-1 min-h-[46px] bg-[#05070b] border hairline focus:border-[#38bdf8] focus:outline-none px-4 py-3 text-sm text-[#f5f7fa] placeholder:text-[#94a3b8]/60"
+                  />
+                  <button
+                    type="submit"
+                    disabled={status === 'loading'}
+                    className="min-h-[46px] inline-flex items-center justify-center gap-2 border border-[#2563eb] bg-[#2563eb]/15 hover:bg-[#2563eb] text-[#f5f7fa] font-mono text-xs tracking-[0.14em] uppercase px-6 py-3 transition-colors cursor-pointer shrink-0"
+                  >
+                    {status === 'loading' ? <Loader2 size={14} className="animate-spin" /> : <Send size={13} />}
+                    <span>{status === 'loading' ? 'Subscribing' : 'Subscribe'}</span>
+                  </button>
+                </div>
+                <p className="font-mono text-[11px] tracking-[0.1em] text-[#94a3b8]">
+                  No spam. Unsubscribe anytime.
+                </p>
+              </form>
+            </div>
+          </div>
         )}
       </div>
     </section>

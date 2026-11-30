@@ -1,10 +1,8 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { SITE_IDENTITY } from '@/data/portfolio';
-import { blogPosts } from '@/data/blog';
 import { ContactForm } from '@/components/ContactForm';
 import { ScrollReveal, SectionHeader } from './ScrollReveal';
 
@@ -21,39 +19,7 @@ const CONVERSATION_TOPICS = [
 export default function ContactSection() {
   return (
     <section id="contact" className="py-24 sm:py-32 px-5 sm:px-8 md:px-12 border-b hairline">
-      <div className="max-w-7xl mx-auto space-y-20">
-        {/* Writing / Journal Snippet */}
-        <ScrollReveal>
-          <div className="border hairline bg-[#0b1120] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <span className="font-mono text-[10px] tracking-[0.2em] text-[#38bdf8] uppercase">
-                WRITING & ESSAYS // {blogPosts[0]?.date}
-              </span>
-              <h3 className="type-card uppercase text-[#f5f7fa]">
-                {blogPosts[0]?.title}
-              </h3>
-              <p className="type-body text-[#94a3b8]">
-                {blogPosts[0]?.excerpt}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link
-                href={`/blog/${blogPosts[0]?.slug}`}
-                data-cursor="OPEN"
-                className="inline-flex items-center gap-2 border hairline hover:border-[#38bdf8] px-4 py-2.5 font-mono text-xs tracking-[0.16em] text-[#f5f7fa] hover:text-[#38bdf8] transition-colors uppercase"
-              >
-                READ ESSAY <ArrowUpRight size={14} />
-              </Link>
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs tracking-[0.16em] text-[#94a3b8] hover:text-[#f5f7fa] transition-colors uppercase"
-              >
-                ALL POSTS →
-              </Link>
-            </div>
-          </div>
-        </ScrollReveal>
-
+      <div className="max-w-7xl mx-auto space-y-16">
         <ScrollReveal>
           <SectionHeader
             code="/ 08 — CONTACT"
@@ -67,7 +33,7 @@ export default function ContactSection() {
             <h2 className="type-statement uppercase text-[#f5f7fa]">
               LET&apos;S BUILD
               <span className="block text-[#94a3b8]">SOMETHING</span>
-              <span className="block text-[#38bdf8]">MEANINGFUL.</span>
+              <span className="block text-[#19BFEF]">MEANINGFUL.</span>
             </h2>
 
             <div className="space-y-3">
@@ -93,14 +59,14 @@ export default function ContactSection() {
                 </span>
                 <a
                   href={`mailto:${SITE_IDENTITY.email}`}
-                  className="editorial-link font-mono text-sm sm:text-base text-[#38bdf8] mt-1"
+                  className="editorial-link font-mono text-sm sm:text-base text-[#19BFEF] mt-1"
                 >
                   {SITE_IDENTITY.email}
                 </a>
               </div>
 
               <div className="flex items-start gap-2.5 text-xs sm:text-sm text-[#94a3b8]">
-                <MapPin size={16} className="text-[#38bdf8] shrink-0 mt-0.5" />
+                <MapPin size={16} className="text-[#19BFEF] shrink-0 mt-0.5" />
                 <span>{SITE_IDENTITY.campus}</span>
               </div>
 
@@ -111,7 +77,7 @@ export default function ContactSection() {
                     href={soc.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="editorial-link font-mono text-xs tracking-[0.16em] text-[#f5f7fa] hover:text-[#38bdf8] uppercase"
+                    className="editorial-link font-mono text-xs tracking-[0.16em] text-[#f5f7fa] hover:text-[#19BFEF] uppercase"
                   >
                     {soc.label} <ArrowUpRight size={13} />
                   </a>
@@ -124,7 +90,7 @@ export default function ContactSection() {
           <ScrollReveal delayMs={120} className="lg:col-span-6 border hairline bg-[#0b1120] p-6 sm:p-8">
             <div className="flex items-center justify-between border-b hairline pb-4 mb-6 font-mono text-[11px] tracking-[0.18em] uppercase">
               <span className="text-[#f5f7fa]">SEND A DIRECT MESSAGE</span>
-              <span className="text-[#38bdf8]">DHAKA, BD</span>
+              <span className="text-[#19BFEF]">DHAKA, BD</span>
             </div>
             <ContactForm />
           </ScrollReveal>

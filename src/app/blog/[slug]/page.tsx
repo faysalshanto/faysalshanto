@@ -4,7 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Newsletter from '@/components/Newsletter';
-import SceneCanvas from '@/components/SceneCanvas';
 import { blogPosts } from '@/data/blog';
 import { ArrowLeft, Calendar, Tag, Share2, Sparkles, CheckCircle2, Lightbulb, Rocket, Target, ShieldCheck, TrendingUp, Globe, BookOpen, Layers, ExternalLink } from 'lucide-react';
 
@@ -23,7 +22,10 @@ interface SectorHighlight {
 export default function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = React.use(params);
   const slug = resolvedParams.slug;
-  const currentPost = blogPosts.find((p) => p.slug === slug) || blogPosts[0];
+  const currentIndex = Math.max(0, blogPosts.findIndex((p) => p.slug === slug));
+  const currentPost = blogPosts[currentIndex] || blogPosts[0];
+  const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
+  const nextPost = currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
 
   const frameworkSteps: FrameworkStep[] = [
     { step: 1, title: "Identify the Real Problem", desc: "Look for daily operational friction, fragmentation, or informal workarounds rather than just 'building an app'." },
@@ -64,16 +66,14 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
   ];
 
   return (
-    <div className="min-h-screen bg-[#060913] text-gray-100 font-sans selection:bg-blue-600 selection:text-white relative overflow-x-hidden">
-      
-      {/* Global 3D Background */}
-      <SceneCanvas />
+    <div className="min-h-screen bg-[#05070b] text-[#f5f7fa] font-sans selection:bg-[#1677FF] selection:text-white relative overflow-x-hidden">
+      <div className="film-grain" aria-hidden="true" />
 
       {/* Responsive Header Component */}
       <Header isHome={false} />
 
-      {/* Article Container */}
-      <main className="relative z-10 max-w-4xl mx-auto px-6 pt-28 pb-12 space-y-10">
+      {/* Article Container — Ideal 680-760px Reading Width */}
+      <main className="relative z-10 max-w-[760px] mx-auto px-5 sm:px-6 pt-28 pb-16 space-y-10">
         
         {/* Back Link & Action Bar */}
         <div className="flex flex-wrap justify-between items-center gap-3">
@@ -82,7 +82,7 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
           </Link>
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono text-gray-400 bg-gray-900/90 border border-gray-800 px-3 py-1.5 rounded-full">
-              {currentPost.readTime}
+              {currentPost.readingTime}
             </span>
             {currentPost.mediumUrl && (
               <a
@@ -108,9 +108,23 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-extrabold text-white leading-tight">
+          <h1 className="type-statement uppercase text-[#f5f7fa]">
             {currentPost.title}
           </h1>
+
+          <p className="type-body text-[#94a3b8]">
+            {currentPost.subtitle}
+          </p>
+
+          {/* Editorial Hero Image */}
+          <div className="aspect-[16/9] w-full overflow-hidden border hairline bg-[#0b1120] relative">
+            <img
+              src={currentPost.coverImage}
+              alt={currentPost.coverAlt}
+              className="w-full h-full object-cover brightness-90 contrast-105"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070b]/70 via-transparent to-transparent" />
+          </div>
 
           {/* Medium Callout Banner */}
           {currentPost.mediumUrl && (
@@ -132,17 +146,61 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
             </div>
           )}
 
-          <div className="bg-[#0d1322]/90 backdrop-blur-sm border-l-4 border-blue-500 p-5 rounded-r-2xl border-y border-r border-gray-800/80">
-            <p className="text-gray-300 text-base md:text-lg leading-relaxed italic">
-              "Every day in Bangladesh, millions of citizens navigate systemic friction—from fragmented SME supply chains to digital access gaps. Instead of viewing these as mere obstacles, the country's next era of economic growth lies in transforming these inefficiencies into high-impact, scalable business platforms."
-            </p>
-            <p className="text-xs font-bold text-blue-400 mt-3 font-mono uppercase tracking-wider">
-              — Core Thesis by Faysal Ibne Safir Shanto
-            </p>
-          </div>
+          {currentPost.slug !== 'hiring-is-broken-can-ai-fix-it' && (
+            <div className="bg-[#0d1322]/90 backdrop-blur-sm border-l-4 border-blue-500 p-5 rounded-r-2xl border-y border-r border-gray-800/80">
+              <p className="text-gray-300 text-base md:text-lg leading-relaxed italic">
+                &ldquo;Every day in Bangladesh, millions of citizens navigate systemic friction—from fragmented SME supply chains to digital access gaps. Instead of viewing these as mere obstacles, the country&apos;s next era of economic growth lies in transforming these inefficiencies into high-impact, scalable business platforms.&rdquo;
+              </p>
+              <p className="text-xs font-bold text-blue-400 mt-3 font-mono uppercase tracking-wider">
+                — Core Thesis by Faysal Ibne Safir Shanto
+              </p>
+            </div>
+          )}
         </header>
 
         {/* Article Main Body */}
+        {currentPost.slug === 'hiring-is-broken-can-ai-fix-it' ? (
+          <article className="space-y-8 border hairline bg-[#0b1120] p-6 sm:p-10">
+            <div className="space-y-4">
+              <span className="type-label text-[#19BFEF] uppercase block">
+                CURATED CASE STUDY OVERVIEW
+              </span>
+              <p className="type-body text-[#cbd5e1]">
+                {currentPost.excerpt}
+              </p>
+            </div>
+
+            <div className="space-y-3 pt-4 border-t hairline">
+              <span className="type-label text-[#94a3b8] uppercase block">
+                TOPICS COVERED IN THIS ESSAY
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {currentPost.topics.map((topic) => (
+                  <span
+                    key={topic}
+                    className="font-mono text-xs px-3 py-1.5 border hairline text-[#f5f7fa]"
+                  >
+                    {topic}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-6 border-t hairline flex flex-wrap items-center justify-between gap-4">
+              <p className="text-xs font-mono text-[#94a3b8]">
+                Published on Medium • {currentPost.date} • {currentPost.readingTime}
+              </p>
+              <a
+                href={currentPost.mediumUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#1677FF] hover:bg-[#19BFEF] hover:text-[#05070b] text-[#f5f7fa] font-mono text-xs tracking-[0.14em] uppercase px-5 py-3 transition-colors"
+              >
+                READ FULL CASE STUDY ON MEDIUM ↗
+              </a>
+            </div>
+          </article>
+        ) : (
         <article className="space-y-10 text-gray-300 leading-relaxed text-base md:text-lg">
 
           {/* Section 1 */}
@@ -271,6 +329,42 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
           </section>
 
         </article>
+        )}
+
+        {/* Previous / Next Article Navigation */}
+        <nav
+          aria-label="Article navigation"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t hairline"
+        >
+          {prevPost ? (
+            <Link
+              href={`/blog/${prevPost.slug}`}
+              className="border hairline bg-[#0b1120] p-4 hover:border-[#19BFEF] transition-colors space-y-1"
+            >
+              <span className="font-mono text-[10px] tracking-[0.14em] text-[#94a3b8] uppercase block">
+                ← PREVIOUS ESSAY
+              </span>
+              <span className="text-sm font-medium text-[#f5f7fa] block">
+                {prevPost.title}
+              </span>
+            </Link>
+          ) : (
+            <div />
+          )}
+          {nextPost && (
+            <Link
+              href={`/blog/${nextPost.slug}`}
+              className="border hairline bg-[#0b1120] p-4 hover:border-[#19BFEF] transition-colors space-y-1 sm:text-right"
+            >
+              <span className="font-mono text-[10px] tracking-[0.14em] text-[#94a3b8] uppercase block">
+                NEXT ESSAY →
+              </span>
+              <span className="text-sm font-medium text-[#f5f7fa] block">
+                {nextPost.title}
+              </span>
+            </Link>
+          )}
+        </nav>
 
         {/* Author Bio Card (Updated with /faysal.jpg) */}
         <div className="bg-[#0d1322]/90 backdrop-blur-sm border border-gray-800 p-8 rounded-3xl flex flex-col sm:flex-row items-center gap-6 mt-12 shadow-xl">

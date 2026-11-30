@@ -67,9 +67,9 @@ export default function FloatingNav() {
           {/* Identity */}
           <Link
             href="#intro"
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] rounded-sm"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#19BFEF] rounded-sm"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8] transition-transform duration-300 group-hover:scale-150" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#19BFEF] transition-transform duration-300 group-hover:scale-150" />
             <span className="font-mono text-xs tracking-[0.18em] text-[#f5f7fa] font-medium uppercase">
               {SITE_IDENTITY.shortName}
             </span>
@@ -99,7 +99,7 @@ export default function FloatingNav() {
               aria-label="Open navigation index"
               className="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] hover:bg-white/[0.08] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.18em] text-[#f5f7fa] transition-colors uppercase cursor-pointer"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#19BFEF]" />
               INDEX
             </button>
           </div>
@@ -115,14 +115,14 @@ export default function FloatingNav() {
           className="fixed inset-0 z-[80] bg-[#05070b]/98 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-10 md:p-14 overflow-y-auto"
         >
           <div className="flex items-center justify-between border-b hairline pb-5">
-            <span className="font-mono text-xs tracking-[0.2em] text-[#38bdf8] uppercase">
+            <span className="font-mono text-xs tracking-[0.2em] text-[#19BFEF] uppercase">
               INDEX // {SITE_IDENTITY.name}
             </span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation index"
-              className="inline-flex items-center gap-2 rounded-full border hairline px-4 py-2 font-mono text-xs tracking-[0.18em] text-[#f5f7fa] hover:border-[#38bdf8] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border hairline px-4 py-2 font-mono text-xs tracking-[0.18em] text-[#f5f7fa] hover:border-[#19BFEF] transition-colors cursor-pointer"
             >
               CLOSE <X size={14} />
             </button>
@@ -144,10 +144,10 @@ export default function FloatingNav() {
                     <a
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
-                      className="group flex items-center justify-between py-3.5 sm:py-4 text-[#f5f7fa] hover:text-[#38bdf8] transition-colors"
+                      className="group flex items-center justify-between py-3.5 sm:py-4 text-[#f5f7fa] hover:text-[#19BFEF] transition-colors"
                     >
                       <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs text-[#94a3b8] group-hover:text-[#38bdf8]">
+                        <span className="font-mono text-xs text-[#94a3b8] group-hover:text-[#19BFEF]">
                           / {item.index}
                         </span>
                         <span className="font-display text-3xl sm:text-5xl tracking-tight uppercase">
@@ -156,7 +156,7 @@ export default function FloatingNav() {
                       </div>
                       <ArrowUpRight
                         size={20}
-                        className="text-[#94a3b8] group-hover:text-[#38bdf8] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                        className="text-[#94a3b8] group-hover:text-[#19BFEF] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
                       />
                     </a>
                   </li>
@@ -175,7 +175,7 @@ export default function FloatingNav() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center justify-between border hairline rounded-xl px-4 py-3.5 text-sm text-[#f5f7fa] hover:border-[#38bdf8]/60 hover:text-[#38bdf8] transition-colors"
+                      className="flex items-center justify-between border hairline rounded-xl px-4 py-3.5 text-sm text-[#f5f7fa] hover:border-[#19BFEF]/60 hover:text-[#19BFEF] transition-colors"
                     >
                       <span>{link.label}</span>
                       <ArrowUpRight size={16} />
@@ -190,7 +190,7 @@ export default function FloatingNav() {
                 </p>
                 <a
                   href={`mailto:${SITE_IDENTITY.email}`}
-                  className="block font-mono text-sm text-[#38bdf8] hover:underline break-all"
+                  className="block font-mono text-sm text-[#19BFEF] hover:underline break-all"
                 >
                   {SITE_IDENTITY.email}
                 </a>

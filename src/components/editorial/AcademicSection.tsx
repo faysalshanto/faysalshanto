@@ -10,7 +10,7 @@ export default function AcademicSection() {
       <div className="max-w-7xl mx-auto space-y-12">
         <ScrollReveal>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline pb-4">
-            <span className="font-mono text-[11px] tracking-[0.22em] text-[#38bdf8] uppercase">
+            <span className="font-mono text-[11px] tracking-[0.22em] text-[#19BFEF] uppercase">
               ACADEMIC FOUNDATION
             </span>
             <span className="font-mono text-[11px] tracking-[0.18em] text-[#94a3b8] uppercase">
@@ -26,7 +26,7 @@ export default function AcademicSection() {
               <div className="type-statement uppercase text-[#f5f7fa]">
                 <span className="block">{ACADEMIC_PROFILE.degree}</span>
                 <span className="block text-[#94a3b8]">/</span>
-                <span className="block text-[#38bdf8]">{ACADEMIC_PROFILE.direction}</span>
+                <span className="block text-[#19BFEF]">{ACADEMIC_PROFILE.direction}</span>
               </div>
               <p className="font-mono text-xs sm:text-sm tracking-[0.12em] text-[#f5f7fa] uppercase">
                 {ACADEMIC_PROFILE.institution}

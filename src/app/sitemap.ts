@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { ecaData } from '@/data/eca';
+import { blogPosts } from '@/data/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://faysalshanto.vercel.app';
@@ -30,13 +31,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
-    {
-      url: `${baseUrl}/blog/bangladesh-next-economic-opportunity`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
   ];
+
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
 
   const ecaRoutes: MetadataRoute.Sitemap = ecaData.map((eca) => ({
     url: `${baseUrl}/eca/${eca.slug}`,
@@ -45,5 +47,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...ecaRoutes];
+  return [...staticRoutes, ...blogRoutes, ...ecaRoutes];
 }

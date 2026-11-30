@@ -78,7 +78,7 @@ export default function CustomCursor() {
       <div
         className={`flex items-center justify-center rounded-full border transition-all duration-200 ease-out ${
           isLabeled
-            ? 'h-8 px-3 bg-[#2563eb] text-[#f5f7fa] border-[#38bdf8]/60 shadow-[0_6px_20px_rgba(37,99,235,0.35)]'
+            ? 'h-8 px-3 bg-[#1677FF] text-[#f5f7fa] border-[#19BFEF]/60 shadow-[0_6px_20px_rgba(37,99,235,0.35)]'
             : 'h-4 w-4 bg-transparent border-white/55'
         }`}
       >
@@ -87,7 +87,7 @@ export default function CustomCursor() {
             {mode}
           </span>
         ) : (
-          <span className="h-1 w-1 rounded-full bg-[#38bdf8]" />
+          <span className="h-1 w-1 rounded-full bg-[#19BFEF]" />
         )}
       </div>
     </div>

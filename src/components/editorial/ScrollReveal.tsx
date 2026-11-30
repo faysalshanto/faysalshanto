@@ -61,7 +61,7 @@ export function SectionHeader({ code, meta, title }: SectionHeaderProps) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
-        <span className="type-label text-[#38bdf8] uppercase">
+        <span className="type-label text-[#19BFEF] uppercase">
           {code}
         </span>
         {meta && (

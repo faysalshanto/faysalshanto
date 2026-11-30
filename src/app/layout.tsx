@@ -186,7 +186,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#05070b] text-[#f5f7fa] font-sans antialiased selection:bg-[#2563eb] selection:text-white">
+      <body className="bg-[#05070b] text-[#f5f7fa] font-sans antialiased selection:bg-[#1677FF] selection:text-white">
         {children}
         <Analytics />
         <SpeedInsights />
